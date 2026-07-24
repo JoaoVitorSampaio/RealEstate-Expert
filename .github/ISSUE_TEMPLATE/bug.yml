@@ -1,0 +1,48 @@
+name: Bug report
+description: Something behaves differently from what the kit specifies
+title: "[bug] <short description>"
+labels: ["type:bug"]
+body:
+  - type: input
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What the kit (cite the doc section) says should happen.
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component / area
+      description: e.g. graph validator, intent node, ingestion. Add the matching area:* label.
+  - type: textarea
+    id: context
+    attributes:
+      label: Trace / logs
+      description: Relevant correlation-id trace or logs — no secrets/PII (see SECURITY.md).
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Fix acceptance criteria
+      value: |
+        - [ ] A test reproduces the bug (fails before the fix)
+        - [ ] The test passes after the fix
+        - [ ] No regression in existing suites (safety-critical suites stay exhaustive if touched)
+    validations:
+      required: true

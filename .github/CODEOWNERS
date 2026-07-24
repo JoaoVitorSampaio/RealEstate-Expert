@@ -1,0 +1,41 @@
+# CODEOWNERS — review routing by area.
+#
+# Placeholder handles: replace @owner-* with real GitHub usernames/teams once the
+# team roster is set. Until then these lines document *intended* ownership by area;
+# GitHub will request review from whatever real handles are substituted here.
+#
+# The team is small and academic — one person may hold several roles. The point of
+# this file is that safety-critical and architecture-defining areas always get a
+# second pair of eyes (CONTRIBUTING.md quality gates), not to create bureaucracy.
+
+# Default — any change gets at least one maintainer review
+*                                   @owner-maintainers
+
+# The specification kit is the single source of truth — changes here need architecture review
+/docs/00-project-overview.md        @owner-architecture
+/docs/01-domain-model.md            @owner-architecture
+/docs/02-architecture.md            @owner-architecture
+/docs/03-knowledge-graph.md         @owner-architecture @owner-graph
+/docs/adr/                          @owner-architecture
+
+# Safety-critical code (graph write-safety + anti-hallucination) — always reviewed by the owning area
+/app/graph/validator.py             @owner-graphrag @owner-architecture
+/app/graph/templates.py             @owner-graphrag
+/app/agents/nodes/answer_validator.py  @owner-agent @owner-architecture
+/app/prompts/                       @owner-ai
+
+# Area ownership (created in later phases)
+/app/graph/                         @owner-graphrag
+/app/rag/                           @owner-rag
+/app/agents/                        @owner-agent
+/app/llm/                           @owner-ai
+/app/api/                           @owner-api
+/app/ui/                            @owner-ui
+/graph/                             @owner-graph
+/data/                              @owner-data
+
+# CI, containers, tooling
+/.github/                           @owner-infra
+/docker/                            @owner-infra
+/docker-compose.yml                 @owner-infra
+/Makefile                           @owner-infra

@@ -1,0 +1,36 @@
+{
+  "phase": 7,
+  "title": "GraphRAG pipeline",
+  "inherits": "_global.json",
+  "context_documents": [
+    "docs/06-graphrag.md",
+    "docs/03-knowledge-graph.md (sections 7-9)",
+    "docs/01-domain-model.md (section 5)"
+  ],
+  "objective": "Implement the full GraphRAG pipeline: intent detection, template-first Cypher acquisition with LLM fallback, the validation gate, ranking and the graph side of context building.",
+  "files_to_create_or_modify": [
+    "app/agents/intent.py + app/prompts/intent.md — Intent model, taxonomy and slots of docs/06 section 2; strict-JSON LLM call, retry, general_search fallback; slot normalization incl. money parsing and neighborhood aliases",
+    "app/graph/templates.py — one parameterized template per intent derived from docs/03 section 7",
+    "app/graph/cypher_generator.py + app/prompts/cypher_gen.md — schema-constrained fallback generation",
+    "app/graph/validator.py — all five checks of docs/06 section 3.3 with typed rejection reasons; single-regeneration policy",
+    "app/graph/ranker.py — intent-specific scoring of docs/06 section 5",
+    "app/agents/nodes/graph_retriever.py — orchestrates acquisition -> validation -> traversal -> expansion -> ranking -> GraphEvidence",
+    "tests/unit/test_cypher_validator.py — the exhaustive parametrized suite of docs/11 section 2.1",
+    "tests/unit for intent parsing, templates, ranker"
+  ],
+  "phase_rules": [
+    "Template path must fully cover the seven demo questions; LLM path is fallback only.",
+    "User text reaches queries exclusively through $params.",
+    "All prompts as files; few-shot examples included per docs/06."
+  ],
+  "acceptance_criteria": [
+    "Every docs/11 section 2.1 validator case passes.",
+    "Graph-marked test: each demo question, with FakeLLMClient intent output, resolves via template and meets the coverage minimums.",
+    "A rejected generated query triggers exactly one regeneration then not_found."
+  ],
+  "out_of_scope": [
+    "Document RAG (phase 8).",
+    "Answer generation/validation (phase 9)."
+  ],
+  "final_instruction": "When finished, produce the handoff report defined in _global.json. Do not start the next phase."
+}
