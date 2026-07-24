@@ -1,0 +1,71 @@
+name: Feature / implementation task
+description: A unit of implementation work, ideally completable in under a day
+title: "[<phase>] <short description>"
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening: confirm this traces to an FR/NFR (`docs/requirements/`) and names its phase (`prompts/phaseNN.json`). See the Definition of Ready in `docs/requirements/09-definition-of-ready-done.md`.
+  - type: input
+    id: objective
+    attributes:
+      label: Objective
+      description: One sentence — what capability this delivers and why.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What to build. Reference kit doc sections instead of restating them.
+    validations:
+      required: true
+  - type: input
+    id: phase
+    attributes:
+      label: Phase
+      description: Which implementation phase (e.g. phase-07). Also add the matching phase:* label.
+      placeholder: phase-07
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable conditions — name the test file/marker (Doc 11) or an explicit manual-review point.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issue ids / phases that must be done first (dependency-ordered — nothing starts before its prerequisites).
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Complexity
+      options: ["S", "M", "L"]
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Suggested branch name
+      placeholder: feat/phase07-cypher-validator
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done checklist
+      description: See `docs/requirements/09-definition-of-ready-done.md`.
+      value: |
+        - [ ] Matches the phase objective + files_to_create_or_modify; nothing beyond scope
+        - [ ] Unit tests ship with the change, runnable without Docker
+        - [ ] ruff + mypy clean; no placeholder/dead/TODO code
+        - [ ] No hardcoded secret/URI/model name (config via Settings)
+        - [ ] Import boundaries hold (driver/SDK only in its adapter)
+        - [ ] Schema change (if any) updates graph/*.cypher + Doc 03 + diagram 04 in the same PR
+        - [ ] Prompts as versioned files in app/prompts/, never inline
+        - [ ] Handoff report per prompts/_global.json produced
