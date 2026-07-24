@@ -1,0 +1,38 @@
+{
+  "phase": 2,
+  "title": "Repository skeleton and tooling",
+  "inherits": "_global.json",
+  "context_documents": [
+    "docs/00-project-overview.md (section 7)",
+    "docs/02-architecture.md",
+    "docs/11-testing.md (section 1)"
+  ],
+  "objective": "Create the repository skeleton: directory tree, Python project configuration and quality tooling. No business logic.",
+  "files_to_create_or_modify": [
+    "Full directory tree of docs/00 section 7 (app/, graph/, data/, tests/, docker/, prompts/, docs/adr/) with __init__.py files",
+    "pyproject.toml (Poetry; deps from docs/00 section 5 only; pytest markers from docs/11)",
+    "ruff + mypy configuration (in pyproject.toml)",
+    ".pre-commit-config.yaml (ruff lint+format, mypy, whitespace hooks)",
+    ".gitignore, .env.example (keys from docs/04 section 4), LICENSE (MIT)",
+    "Makefile with stub targets from docs/04 section 5 (echo 'implemented in phase N' where not yet available)",
+    "app/utils/config.py: Settings (pydantic-settings) mapping every .env.example key",
+    "app/utils/logging.py: structlog JSON configuration with correlation-id support",
+    "README.md: minimal placeholder (title + 'under construction'; full README is phase 12)"
+  ],
+  "phase_rules": [
+    "No domain, service, repository or agent code.",
+    "Settings and logging are the only modules with real code; both get unit tests.",
+    "poetry lock must succeed."
+  ],
+  "acceptance_criteria": [
+    "ruff check ., mypy app, and pytest (unit) all pass.",
+    "pre-commit run --all-files passes.",
+    "Tree matches docs/00 section 7 exactly."
+  ],
+  "out_of_scope": [
+    "Docker files (phase 4).",
+    "Any Cypher (phase 3).",
+    "Business logic."
+  ],
+  "final_instruction": "When finished, produce the handoff report defined in _global.json. Do not start the next phase."
+}

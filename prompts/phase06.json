@@ -1,0 +1,33 @@
+{
+  "phase": 6,
+  "title": "Ports, Graph repository, Schema service and LLM adapters",
+  "inherits": "_global.json",
+  "context_documents": [
+    "docs/02-architecture.md",
+    "docs/06-graphrag.md (section 4)",
+    "docs/03-knowledge-graph.md (section 9)"
+  ],
+  "objective": "Implement the ports (Protocols) and the outer-ring adapters: MemgraphRepository, SchemaService and the provider-agnostic LLMClient with its four adapters.",
+  "files_to_create_or_modify": [
+    "app/repositories/ports.py — GraphRepository, DocumentRetriever, LLMClient, EvidenceSource Protocols (docs/02 section 1.1)",
+    "app/graph/repository.py — MemgraphRepository: parameterized read execution returning rows AND paths; 1-hop bounded expansion per docs/06 section 4; GraphEvidence model",
+    "app/services/schema_service.py — live schema introspection (labels, rel types, property keys), cached; feeds validator and GET /graph/schema",
+    "app/llm/ — OpenAIClient, GeminiClient, AnthropicClient, OllamaClient behind LLMClient; provider factory driven by Settings; complete() and embed()",
+    "tests/fakes/ — FakeGraphRepository, FakeLLMClient (scripted responses, prompt recording); shared contract tests run against fakes and (graph-marked) real repository"
+  ],
+  "phase_rules": [
+    "neo4j/gqlalchemy imports only in app/graph/repository.py; vendor SDK imports only under app/llm/ (architecture rule).",
+    "Retries/timeouts for LLM calls with typed LLMProviderError.",
+    "No Cypher generation or validation here (phase 7)."
+  ],
+  "acceptance_criteria": [
+    "Contract tests green for fakes; graph-marked repository tests green against seeded stack.",
+    "Provider switch via .env verified by unit test using the factory with fake SDK clients.",
+    "GraphEvidence.paths populated whenever row_count > 0."
+  ],
+  "out_of_scope": [
+    "Intent, templates, validator, ranker (phase 7).",
+    "Chroma (phase 8)."
+  ],
+  "final_instruction": "When finished, produce the handoff report defined in _global.json. Do not start the next phase."
+}
