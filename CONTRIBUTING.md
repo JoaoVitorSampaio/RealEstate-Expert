@@ -227,3 +227,16 @@ Ao atuar neste repositório, siga adicionalmente:
 5. **Documente suposições** no corpo do commit quando o requisito for ambíguo
 6. **Não invente dependências** externas sem registrar no PR por que são necessárias
 7. **Use o Graphify para explorar o código:** antes de editar uma classe, rode `graphify explain <Classe>` ou `graphify query "<pergunta>"` para entender o contexto, referências e fluxos (quem chama quem), em vez de abrir arquivos um a um. Os repositórios já possuem os grafos construídos localmente para acelerar sua navegação cross-repo.
+
+### 6.1 Setup do Graphify (uma vez por desenvolvedor)
+
+O grafo de conhecimento é **local** — não é versionado (ver `.gitignore`). Cada dev, após clonar, roda uma vez:
+
+```bash
+graphify update .          # constrói graphify-out/ (AST-only, sem custo de API)
+graphify claude install    # registra o hook do Claude Code nesta máquina (caminho local)
+```
+
+- `graphify update .` — reconstrói o grafo após mudanças de código; rode sempre que o código mudar (é rápido e gratuito). Já referenciado na seção `## graphify` do `CLAUDE.md`.
+- `graphify claude install` — grava um hook `PreToolUse` em `.claude/settings.json` com o **caminho absoluto do binário nesta máquina**; por isso `.claude/settings.json` é gitignored e cada dev roda o comando localmente (nunca comite esse arquivo).
+- Consultas úteis: `graphify query "<pergunta>"`, `graphify explain "<conceito>"`, `graphify path "<A>" "<B>"`, `graphify affected "<X>"`. Hoje o grafo cobre toda a especificação (`docs/00–13`, requirements, handbook, ADRs); conforme o código nascer nas fases, ele passa a cobrir `app/` também.
