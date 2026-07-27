@@ -12,6 +12,6 @@
 - [`prompts/`](prompts/) — the 12 implementation phases (`phase01.json`…`phase12.json`) that build the system once bootstrap is complete.
 - [`docs/requirements/`](docs/requirements/) — requirements engineering (business goals, FR/NFR, use cases, traceability matrix, risks).
 
-## What this is not (yet)
+## Current state
 
-No `app/`, `graph/`, `data/`, `tests/`, `docker-compose.yml`, or `Makefile` exist in this repository yet — they are created by `prompts/phase02.json` onward, in order, after the bootstrap deliveries (requirements, handbook, architecture, GitHub org, planning) are approved.
+Phase 2 (repository skeleton and tooling) is in place: the `app/` package tree, `pyproject.toml`, quality tooling (Ruff, Mypy, pre-commit), `Settings` and structured logging, `.env.example` and the `Makefile` stubs. Business logic (graph, RAG, agent, API, UI) is built by `prompts/phase03.json` onward, in order. The full README (quickstart, architecture diagram, configuration table, demo script pointers) is produced in `prompts/phase12.json`.
