@@ -1,8 +1,8 @@
 # ADR-009: Real scraped listings as the property base, curated enrichment on top
 
-**Status:** Proposed
+**Status:** Accepted
 
-**Date:** 2026-07-26
+**Date:** 2026-07-26 (accepted 2026-07-26)
 
 **Deciders:** Project team (raised during bootstrap after a real dataset was collected)
 
@@ -42,7 +42,7 @@ Adopting it changes the data-sourcing strategy relative to Doc 05 and touches th
 **Negative / trade-offs accepted:**
 - **Data noise.** "Thin" neighborhoods with a single listing give an unreliable median (e.g. Ernâni Sátiro, Jardim Veneza); some titles are marketing blobs and `bathrooms` can be under-reported. Curation must sanity-check or top up thin neighborhoods.
 - **Legal/ToS.** The data comes from a third-party portal; we mitigate by storing only structured facts, aggregating to neighborhood level, dating the snapshot, and not republishing URLs/contacts — documented in SOURCES.md. This is an academic, non-commercial use.
-- **Doc 05 amendment required.** If accepted, Doc 05 §2 (provenance table + the fabricated-price consistency rule) and the issue #30 scope must be updated to reflect real-data normalization; until then this ADR is `Proposed` and Doc 05 remains the letter of the spec.
+- **Doc 05 amended (2026-07-26).** On acceptance, Doc 05 §1–§2 (provenance table + the fabricated-price consistency rule) were updated to reflect real-data normalization, and the issue #30 scope was revised to curation-over-real-data. This ADR is the record of that change.
 - Some Doc 05 §2 consistency checks change meaning (price is now an input, not a fabricated output); the loader's validation (Doc 05 §4) keeps the checks that still apply (referential integrity, coverage, NEAR ≤ 1500m).
 
 ## References

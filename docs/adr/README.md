@@ -14,7 +14,7 @@ Immutable log of significant architectural decisions. An accepted ADR is never e
 | [006](ADR-006-embedded-chroma.md) | Embedded ChromaDB (no separate service in v1) | Accepted |
 | [007](ADR-007-graph-migrations.md) | Versioned graph migration files | Proposed |
 | [008](ADR-008-requirements-docs-in-english.md) | Engineering/requirements docs in English, user-facing text in Portuguese | Accepted |
-| [009](ADR-009-real-scraped-property-data.md) | Real scraped listings as the property base, curated enrichment on top | Proposed |
+| [009](ADR-009-real-scraped-property-data.md) | Real scraped listings as the property base, curated enrichment on top | Accepted |
 
 ## Conventions
 
