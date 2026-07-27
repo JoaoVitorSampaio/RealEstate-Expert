@@ -1,0 +1,48 @@
+# ── Graphify knowledge graph (built locally per developer, not versioned) ──
+# Each dev runs `graphify update .` to build/refresh their own graph — see CONTRIBUTING.md §6.
+# It is deliberately NOT committed: the AST-only rebuild is fast and free, and committing the
+# 380 KB graph.json would churn on every change and conflict across 4 developers.
+graphify-out/
+
+# ── Claude Code local hook config ──
+# `graphify claude install` writes a PreToolUse hook with a MACHINE-SPECIFIC ABSOLUTE PATH
+# (e.g. C:\Users\<you>\.local\bin\graphify.EXE). Committing it would break every other dev.
+# Each dev runs `graphify claude install` locally instead.
+.claude/settings.json
+.claude/settings.local.json
+
+# ─────────────────────────────────────────────────────────────────────────────
+# F-05 (#23): standard Python / .env / Docker / Chroma / cache entries.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Vector store (Chroma) & runtime data volumes
+chroma/
+*.chroma
+
+# OS / editor
+.DS_Store
+Thumbs.db
