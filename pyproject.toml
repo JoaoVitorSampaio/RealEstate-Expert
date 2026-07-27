@@ -1,0 +1,75 @@
+[tool.poetry]
+name = "real-estate-expert"
+version = "0.1.0"
+description = "Graph-First Expert System for real estate recommendation (João Pessoa-PB)."
+authors = ["RealEstate Expert team"]
+readme = "README.md"
+license = "MIT"
+packages = [{ include = "app" }]
+
+# Dependencies are restricted to the stack of Doc 00 §5.
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.115"
+uvicorn = { extras = ["standard"], version = "^0.34" }   # ASGI server for the API (Doc 04 §2.3)
+pydantic = "^2.9"
+pydantic-settings = "^2.6"
+langgraph = "^0.2"
+langchain-core = "^0.3"
+neo4j = "^5.26"                                           # Bolt driver for Memgraph (Doc 00 §5)
+chromadb = "^0.5"
+streamlit = "^1.40"
+openai = "^1.55"
+google-generativeai = "^0.8"
+anthropic = "^0.40"
+ollama = "^0.4"
+structlog = "^24.4"                                       # structured logging (Doc 02 §6)
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8"
+mypy = "^1.13"
+pytest = "^8.3"
+pytest-asyncio = "^0.24"
+pytest-cov = "^6.0"                                       # coverage reporting (Doc 11 §7)
+pre-commit = "^4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+# ── Ruff (lint + format) ──────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+# scrap/ is a one-off curation tool (ADR-009), not application code — outside the quality gate.
+extend-exclude = ["scrap"]
+force-exclude = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# ── Mypy ──────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.12"
+files = ["app"]
+strict = true
+warn_unused_configs = true
+# Per-module overrides for vendor libraries without type stubs are added by the
+# phases that first import them (Doc 11 §5), to keep this config free of
+# unused sections.
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "--strict-markers -m 'not graph and not integration and not e2e'"
+markers = [
+    "graph: tests that require a running Memgraph (docker)",
+    "integration: full-flow tests with the LLM faked",
+    "e2e: end-to-end tests against a real LLM (skipped in CI)",
+]
