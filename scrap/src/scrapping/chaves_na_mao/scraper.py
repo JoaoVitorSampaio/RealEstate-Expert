@@ -229,8 +229,13 @@ def run(args: argparse.Namespace) -> None:
         except KeyboardInterrupt:
             print("\n⚠️  interrompido pelo usuário — salvando o progresso...")
         finally:
-            _save_json_list(args.out, dados)
-            navegador.close()
+            _save_json_list(args.out, dados)  # dados garantidos ANTES de fechar o browser
+            try:
+                navegador.close()
+            except Exception:  # noqa: BLE001
+                # Ctrl+C pode derrubar o driver do Playwright antes deste close;
+                # o save acima já persistiu tudo, então o erro é inofensivo.
+                pass
 
     print(f"\n🎉 Fim. Novos nesta rodada: {feitos} | total no arquivo '{args.out}': {len(dados)}")
     print("   (para retomar/complementar, é só rodar de novo — ele pula o que já está salvo.)")
