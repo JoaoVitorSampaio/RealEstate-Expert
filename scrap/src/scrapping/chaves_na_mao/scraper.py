@@ -185,12 +185,39 @@ def run(args: argparse.Namespace) -> None:
     if args.max > 0:
         links = links[: args.max]
 
+    # ── paralelismo por sharding ──────────────────────────────────────────────
+    # Cada worker (--shard i/N) pega uma fatia DISJUNTA (links[i::N]) e escreve no
+    # SEU arquivo, evitando contenção. Todos pulam o que já está no arquivo canônico.
+    shard_i, shard_n = (int(x) for x in args.shard.split("/"))
+    if shard_n > 1 and args.out == "imoveis_joao_pessoa.json":
+        args.out = f"imoveis_joao_pessoa.parte{shard_i + 1}de{shard_n}.json"
+
+    # conjunto "já feito" = arquivo deste worker + arquivos indicados em --skip-from
+    # + (em modo shard) o arquivo canônico, para não repetir o que já foi coletado.
+    skip_files = list(args.skip_from)
+    canon = "imoveis_joao_pessoa.json"
+    if shard_n > 1 and os.path.exists(canon) and canon != args.out:
+        skip_files.append(canon)
+
     dados = _load_json_list(args.out)
-    ja_salvos = {d.get("url_anuncio") for d in dados}
-    pendentes = [u for u in links if u not in ja_salvos]
-    print(f"Total no escopo: {len(links)} | já salvos: {len(ja_salvos)} | a fazer: {len(pendentes)}\n")
+    seen = {d.get("url_anuncio") for d in dados}
+    for sf in skip_files:
+        seen |= {d.get("url_anuncio") for d in _load_json_list(sf)}
+
+    pendentes = [u for u in links if u not in seen]
+    if shard_n > 1:
+        pendentes = pendentes[shard_i::shard_n]  # fatia disjunta deste worker
+
+    tag = f"[shard {shard_i + 1}/{shard_n}] " if shard_n > 1 else ""
+    print(f"{tag}saída: {args.out}")
+    print(f"{tag}total no escopo: {len(links)} | já feito (todos os arquivos): {len(seen)} "
+          f"| a fazer neste worker: {len(pendentes)}\n")
+
+    if args.dry_run:
+        print("--dry-run: planejamento apenas, nada foi baixado.")
+        return
     if not pendentes:
-        print("Nada a fazer — base já completa para este escopo. 🎉")
+        print("Nada a fazer — nada pendente para este worker. 🎉")
         return
 
     parser = ScraperChavesNaMao()  # reutiliza só os métodos de extração (seletores)
@@ -256,6 +283,13 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--checkpoint", type=int, default=25, help="salva o JSON a cada N anúncios novos (default 25)")
     ap.add_argument("--refresh-links", action="store_true", help="recoleta os links do sitemap (ignora o cache)")
     ap.add_argument("--headful", action="store_true", help="mostra o navegador (debug)")
+    # paralelismo
+    ap.add_argument("--shard", default="0/1", metavar="i/N",
+                    help="paraleliza: este é o worker i de N (0-indexado). Ex.: --shard 0/3")
+    ap.add_argument("--skip-from", action="append", default=[], metavar="ARQUIVO",
+                    help="também pula URLs já presentes neste arquivo (pode repetir)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="mostra o planejamento (fatia, saída, pendentes) e sai sem baixar")
     return ap
 
 

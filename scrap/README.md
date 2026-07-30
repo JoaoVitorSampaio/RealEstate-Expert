@@ -52,6 +52,49 @@ Com sleeps de 3–7 s + carga da página, dá **~8–10 s por anúncio** →
 
 ---
 
+## 2b. Rodar em PARALELO (mais rápido) 🚀
+
+Divide o trabalho em N workers, cada um numa janela do PowerShell. Cada worker pega
+uma **fatia disjunta** e escreve no **seu próprio arquivo** (`...parteXdeN.json`),
+pulando o que já está no `imoveis_joao_pessoa.json`. No fim você **funde** tudo.
+
+Recomendo **3 workers** (~0,5 req/s no total, tranquilo). Corta o tempo de ~14h → **~5h**.
+
+**Confira a divisão primeiro (sem baixar nada):**
+```powershell
+.\.venv\Scripts\python.exe src\scrapping\chaves_na_mao\scraper.py --shard 0/3 --dry-run
+```
+
+**Abra 3 janelas do PowerShell** e rode uma em cada (só muda o número antes da `/3`):
+
+```powershell
+# janela 1
+cd "c:\Users\João Vitor\Desktop\RealEstate Expert\scrap"
+.\.venv\Scripts\python.exe src\scrapping\chaves_na_mao\scraper.py --shard 0/3
+```
+```powershell
+# janela 2
+cd "c:\Users\João Vitor\Desktop\RealEstate Expert\scrap"
+.\.venv\Scripts\python.exe src\scrapping\chaves_na_mao\scraper.py --shard 1/3
+```
+```powershell
+# janela 3
+cd "c:\Users\João Vitor\Desktop\RealEstate Expert\scrap"
+.\.venv\Scripts\python.exe src\scrapping\chaves_na_mao\scraper.py --shard 2/3
+```
+
+**Quando os 3 terminarem (ou você parar todos com Ctrl+C), funda:**
+```powershell
+.\.venv\Scripts\python.exe src\scrapping\chaves_na_mao\merge_parts.py
+```
+Isso junta as partes no `imoveis_joao_pessoa.json` (sem duplicar). É idempotente.
+
+> Cada worker é **resumível** igual ao modo simples: `Ctrl+C` salva, mesmo comando
+> retoma. Quer 4 workers? Use `--shard 0/4 … 3/4`. Se notar páginas vindo vazias
+> (bloqueio), reduza pra 2 workers ou aumente `--min-sleep/--max-sleep`.
+
+---
+
 ## 3. Parar e retomar (o pulo do gato)
 
 - **Parar:** `Ctrl+C` na janela. Ele salva o progresso antes de sair.
