@@ -17,7 +17,7 @@
 | Dataset | Status | Source strategy |
 |---|---|---|
 | `cities.csv` | Real | João Pessoa/PB (public knowledge). |
-| `properties.csv` | **Real** | Scraped listings, normalized to Doc 05 §3 headers. `id` = portal listing id (`prop-<id>`); `neighborhood` parsed from the listing URL slug; booleans (`pets_allowed`, `has_elevator`, `has_balcony`, `furnished`) inferred from amenities + description keywords. |
+| `properties.csv` | **Real** | Scraped listings, normalized to Doc 05 §3 headers. `id` = portal listing id (`prop-<id>`); `neighborhood` parsed from the listing URL slug; booleans (`pets_allowed`, `has_elevator`, `has_balcony`, `furnished`) inferred from amenities + description keywords. Structured attributes left blank by the advertiser (`bedrooms`, `bathrooms`, `area_m2`, `parking_spots`, `suites`, `area_total`) are backfilled from the free-text description by a deterministic fallback — still advertiser-provided (**Real**), just from another field of the same listing (see §2.1). |
 | `neighborhoods.csv` → `avg_price_m2_sale` | **Derived** | Median of `price_sale / area_m2` over the real listings in that neighborhood (inverts Doc 05 §2's fabricated-price rule — see ADR-009). |
 | `neighborhoods.csv` → security/mobility/infrastructure indices, `appreciation_rate_yoy`, `avg_price_m2_rent`, `population`, `profile_tags` | **To curate** | Left empty. Curated estimates by the team, informed by public references (SSP-PB stats, listing-portal aggregates, IBGE); to be labeled fictional-for-academic-use when filled. |
 | `amenities.csv` | **Real → controlled** | Distinct amenities observed in listings, mapped to the controlled vocabulary of Doc 01 §3.9 (see §3 below). |
@@ -27,6 +27,15 @@
 | `financing_programs.csv`, `banks.csv`, `rel_accepts.csv`, `rel_offered_by.csv` | **To curate** | Real program parameters (MCMV, SBPE) simplified from official Caixa/Gov.br public pages, snapshot-dated when added. |
 | `profiles.csv`, `rel_profiles.csv` | **To curate** | The three demo personas of Doc 05 §5 (`user-ana`, `user-bruno`, `user-carla`). |
 | `data/documents/*.md` | **To curate** | The six RAG seed documents of Doc 05 §6 — team-written summaries / public-domain excerpts. |
+
+## 2.1 Free-text fallback extraction (incomplete structured fields)
+
+Many advertisers fill the structured fields poorly and put the real numbers only in the description prose. The normalizer runs a **second pass** (`scrap/src/scrapping/enrich_from_description.py`) that fills **only empty** core fields (`quartos`, `banheiros`, `area_util`, `garagens`) plus `suites`/`area_total` by parsing the free text.
+
+- **Technique — deterministic regex/NLP**, not an LLM: reproducible, no API key/cost, auditable — the requirement for seed data. The extractor is pluggable (`Extractor = Callable[[str], dict[str, str]]`), so an LLM-based extractor can be swapped in later without touching the pipeline.
+- **Conservative by design**: a value is written only when the text is unambiguous (a single agreeing count; a labeled or single unlabeled area). When in doubt it leaves the field empty — a null is preferable to a wrong number feeding the Knowledge Graph.
+- **Never overwrites** a value already present; each backfilled field is recorded per-record in `_enriched_fields` for auditability.
+- **This snapshot**: core fields were already 100% present in the portal's structured blocks, so no core value was overridden; the fallback recovered **6 `suites`** from prose. Its value is chiefly forward-looking — larger/future scrapes with sparser structured data recover automatically.
 
 ## 3. Amenity controlled-vocabulary mapping (Doc 01 §3.9, extended)
 
@@ -67,5 +76,5 @@ Raw Portuguese tokens from listings → controlled `:Amenity` names. Only tokens
 ## 5. Known data-quality caveats (curation backlog)
 
 - **Thin neighborhoods** (single listing) have an unreliable `avg_price_m2_sale` median — e.g. Ernâni Sátiro, Jardim Veneza. Top up or flag during curation.
-- Some `title` values are marketing blobs; `bathrooms` occasionally under-reports (suites not counted).
+- Some `title` values are marketing blobs; `bathrooms` occasionally under-reports (suites not counted). The free-text fallback (§2.1) mitigates but does not eliminate this — it only fills fields left entirely blank, never corrects an under-counted structured value.
 - `iptu_year`, `condo_fee`, `year_built`, `floor`, `condominium`, `builder`, `accepts_financing` are empty for scraped properties — populated by curation (`accepts_financing` follows Doc 01 §5 rule 4: `price_sale <= program.max_property_value`).

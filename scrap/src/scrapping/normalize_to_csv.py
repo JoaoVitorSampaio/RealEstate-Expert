@@ -8,6 +8,8 @@ Regras de mapeamento e decisões de curadoria: ver docs/adr/ADR-009 e data/SOURC
 import json, re, csv, statistics, os
 from collections import defaultdict, Counter
 
+from enrich_from_description import enrich_dataset  # fallback texto-livre (ADR-009)
+
 # Caminhos relativos à raiz do repo (este arquivo está em scrap/src/scrapping/).
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SRC = os.path.join(ROOT, "scrap", "imoveis_joao_pessoa.json")
@@ -15,6 +17,13 @@ OUTDIR = os.path.join(ROOT, "data", "csv")
 os.makedirs(OUTDIR, exist_ok=True)
 
 data = json.load(open(SRC, encoding="utf-8"))
+
+# Segunda passada: recupera características que o anunciante pôs só no texto livre
+# (quartos/banheiros/área/vagas ausentes nos campos estruturados). Não sobrescreve
+# valores existentes; ver enrich_from_description.py e data/SOURCES.md.
+_recovered = enrich_dataset(data)
+if _recovered:
+    print("Fallback texto-livre recuperou:", dict(_recovered), "\n")
 
 # ── Restauração de acentos/nomes canônicos dos bairros (curadoria verificável) ──
 CANON = {
