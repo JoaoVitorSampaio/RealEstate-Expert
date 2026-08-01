@@ -1,0 +1,4 @@
+id,name,budget_max,transaction_goal,marital_status,has_children,children_ages,has_car,has_pet,works_remote,prefers_beach,preferred_type
+user-ana,Ana,2500,rent,married,false,,false,false,false,false,Apartment
+user-bruno,Bruno,450000,buy,married,true,4;7,true,true,false,false,Apartment
+user-carla,Carla,700000,invest,single,false,,true,false,true,true,Apartment

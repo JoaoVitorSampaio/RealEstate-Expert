@@ -1,0 +1,10 @@
+profile_id,rel_type,target_key,weight,created_at
+user-ana,WORKS_IN,Centro,,
+user-ana,PREFERS_NEIGHBORHOOD,Bancários,0.7,
+user-ana,PREFERS_NEIGHBORHOOD,Torre,0.6,
+user-bruno,PREFERS_NEIGHBORHOOD,Altiplano Cabo Branco,0.8,
+user-bruno,PREFERS_NEIGHBORHOOD,Jardim Oceania,0.7,
+user-bruno,INTERESTED_IN,prop-30528301,,2026-07-20
+user-carla,PREFERS_NEIGHBORHOOD,Altiplano Cabo Branco,0.9,
+user-carla,PREFERS_NEIGHBORHOOD,Gramame,0.5,
+user-carla,INTERESTED_IN,prop-39952339,,2026-07-22
