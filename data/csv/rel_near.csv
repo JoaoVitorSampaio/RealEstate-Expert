@@ -1,0 +1,419 @@
+from_kind,from_key,to_label,to_key,distance_m,walk_minutes
+property,prop-33589723,School,Colégio PIO XI,900,12
+property,prop-33589723,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-33589723,Beach,Praia do Bessa,800,10
+property,prop-33589723,Park,Parque Cabo Branco,1400,
+property,prop-33589723,ShoppingMall,Manaíra Shopping,1400,
+property,prop-35348946,University,UFPB,600,8
+property,prop-35348946,School,Escola Estadual José Peregrino,800,10
+property,prop-35348946,Hospital,Hospital Universitário Lauro Wanderley,900,12
+property,prop-35348946,ShoppingMall,Shopping Sul,1300,
+property,prop-39893477,School,Colégio GEO João Pessoa,800,10
+property,prop-39893477,Hospital,Hospital Samaritano,1400,
+property,prop-39893477,ShoppingMall,Pátio Altiplano,600,8
+property,prop-39893477,Beach,Praia de Cabo Branco,1400,
+property,prop-30647265,School,Colégio PIO XI,900,12
+property,prop-30647265,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-30647265,Beach,Praia do Bessa,800,10
+property,prop-30647265,Park,Parque Cabo Branco,1400,
+property,prop-30647265,ShoppingMall,Manaíra Shopping,1400,
+property,prop-42669146,School,Colégio PIO XI,700,9
+property,prop-42669146,Hospital,Hospital Samaritano,600,8
+property,prop-42669146,ShoppingMall,Manaíra Shopping,1200,
+property,prop-30733794,School,Colégio PIO XI,900,12
+property,prop-30733794,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-30733794,Beach,Praia do Bessa,800,10
+property,prop-30733794,Park,Parque Cabo Branco,1400,
+property,prop-30733794,ShoppingMall,Manaíra Shopping,1400,
+property,prop-29875145,School,Colégio Motiva,600,8
+property,prop-29875145,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-29875145,Beach,Praia de Manaíra,500,7
+property,prop-29875145,ShoppingMall,Manaíra Shopping,400,5
+property,prop-29875145,Park,Parque Solon de Lucena,1500,
+property,prop-43445803,School,Escola Municipal Mangabeira,1400,
+property,prop-43445803,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-43445803,Beach,Praia de Jacarapé,1400,
+property,prop-30647226,School,Colégio Motiva,900,12
+property,prop-30647226,Hospital,Hospital Memorial São Francisco,1200,
+property,prop-30647226,Beach,Praia de Manaíra,1000,13
+property,prop-30647226,ShoppingMall,Manaíra Shopping,1300,
+property,prop-35375415,School,Escola Estadual Lyceu Paraibano,600,8
+property,prop-35375415,Hospital,Hospital Padre Zé,700,9
+property,prop-35375415,Park,Parque Solon de Lucena,900,12
+property,prop-35375415,ShoppingMall,Shopping Tambiá,800,
+property,prop-38814324,School,Escola Municipal Mangabeira,900,12
+property,prop-38814324,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1400,
+property,prop-38814324,ShoppingMall,Mangabeira Shopping,1000,
+property,prop-38814379,School,Colégio GEO João Pessoa,1000,13
+property,prop-38814379,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-38814379,Beach,Praia de Cabo Branco,300,4
+property,prop-38814379,Park,Parque Cabo Branco,700,9
+property,prop-33420450,School,Escola Municipal Mangabeira,900,12
+property,prop-33420450,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1400,
+property,prop-33420450,ShoppingMall,Mangabeira Shopping,1000,
+property,prop-37433563,School,Colégio Motiva,600,8
+property,prop-37433563,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-37433563,Beach,Praia de Manaíra,500,7
+property,prop-37433563,ShoppingMall,Manaíra Shopping,400,5
+property,prop-37433563,Park,Parque Solon de Lucena,1500,
+property,prop-43634148,School,Colégio Motiva,600,8
+property,prop-43634148,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-43634148,Beach,Praia de Manaíra,500,7
+property,prop-43634148,ShoppingMall,Manaíra Shopping,400,5
+property,prop-43634148,Park,Parque Solon de Lucena,1500,
+property,prop-35730761,School,Colégio GEO João Pessoa,1000,13
+property,prop-35730761,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-35730761,Beach,Praia de Cabo Branco,300,4
+property,prop-35730761,Park,Parque Cabo Branco,700,9
+property,prop-38880456,School,Colégio PIO XI,900,12
+property,prop-38880456,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-38880456,Beach,Praia do Bessa,800,10
+property,prop-38880456,Park,Parque Cabo Branco,1400,
+property,prop-38880456,ShoppingMall,Manaíra Shopping,1400,
+property,prop-44282838,School,Colégio GEO João Pessoa,800,10
+property,prop-44282838,Hospital,Hospital Nossa Senhora das Neves,900,12
+property,prop-44282838,Beach,Praia de Tambaú,300,4
+property,prop-44282838,ShoppingMall,Manaíra Shopping,1300,
+property,prop-44282838,Park,Parque Cabo Branco,1400,
+property,prop-26383741,School,Colégio Motiva,600,8
+property,prop-26383741,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-26383741,Beach,Praia de Manaíra,500,7
+property,prop-26383741,ShoppingMall,Manaíra Shopping,400,5
+property,prop-26383741,Park,Parque Solon de Lucena,1500,
+property,prop-44837684,School,Escola Municipal Mangabeira,900,12
+property,prop-44837684,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1400,
+property,prop-44837684,ShoppingMall,Mangabeira Shopping,1000,
+property,prop-16176281,School,Escola Estadual Lyceu Paraibano,900,12
+property,prop-16176281,Hospital,Hospital Padre Zé,800,
+property,prop-16176281,ShoppingMall,Shopping Tambiá,1200,
+property,prop-44909387,School,Colégio GEO João Pessoa,800,10
+property,prop-44909387,Hospital,Hospital Nossa Senhora das Neves,900,12
+property,prop-44909387,Beach,Praia de Tambaú,300,4
+property,prop-44909387,ShoppingMall,Manaíra Shopping,1300,
+property,prop-44909387,Park,Parque Cabo Branco,1400,
+property,prop-44456179,School,Escola Municipal Antônio Santos,900,12
+property,prop-44456179,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1300,
+property,prop-44456179,ShoppingMall,Mangabeira Shopping,1100,
+property,prop-44283161,School,Colégio Motiva,600,8
+property,prop-44283161,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-44283161,Beach,Praia de Manaíra,500,7
+property,prop-44283161,ShoppingMall,Manaíra Shopping,400,5
+property,prop-44283161,Park,Parque Solon de Lucena,1500,
+property,prop-26824117,School,Colégio PIO XI,900,12
+property,prop-26824117,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-26824117,Beach,Praia do Bessa,800,10
+property,prop-26824117,Park,Parque Cabo Branco,1400,
+property,prop-26824117,ShoppingMall,Manaíra Shopping,1400,
+property,prop-41668135,School,Colégio GEO João Pessoa,800,10
+property,prop-41668135,Hospital,Hospital Samaritano,1400,
+property,prop-41668135,ShoppingMall,Pátio Altiplano,600,8
+property,prop-41668135,Beach,Praia de Cabo Branco,1400,
+property,prop-25671462,School,Colégio PIO XI,700,9
+property,prop-25671462,Hospital,Hospital Samaritano,600,8
+property,prop-25671462,ShoppingMall,Manaíra Shopping,1200,
+property,prop-40192540,School,Colégio GEO João Pessoa,1000,13
+property,prop-40192540,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-40192540,Beach,Praia de Cabo Branco,300,4
+property,prop-40192540,Park,Parque Cabo Branco,700,9
+property,prop-36976083,School,Colégio PIO XI,700,9
+property,prop-36976083,Hospital,Hospital Samaritano,600,8
+property,prop-36976083,ShoppingMall,Manaíra Shopping,1200,
+property,prop-25711095,School,Colégio PIO XI,900,12
+property,prop-25711095,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-25711095,Beach,Praia do Bessa,800,10
+property,prop-25711095,Park,Parque Cabo Branco,1400,
+property,prop-25711095,ShoppingMall,Manaíra Shopping,1400,
+property,prop-34707905,School,Colégio Motiva,600,8
+property,prop-34707905,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-34707905,Beach,Praia de Manaíra,500,7
+property,prop-34707905,ShoppingMall,Manaíra Shopping,400,5
+property,prop-34707905,Park,Parque Solon de Lucena,1500,
+property,prop-29875832,School,Colégio PIO XI,900,12
+property,prop-29875832,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-29875832,Beach,Praia do Bessa,800,10
+property,prop-29875832,Park,Parque Cabo Branco,1400,
+property,prop-29875832,ShoppingMall,Manaíra Shopping,1400,
+property,prop-44282888,School,Colégio Motiva,600,8
+property,prop-44282888,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-44282888,Beach,Praia de Manaíra,500,7
+property,prop-44282888,ShoppingMall,Manaíra Shopping,400,5
+property,prop-44282888,Park,Parque Solon de Lucena,1500,
+property,prop-18298397,School,Colégio PIO XI,900,12
+property,prop-18298397,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-18298397,Beach,Praia do Bessa,800,10
+property,prop-18298397,Park,Parque Cabo Branco,1400,
+property,prop-18298397,ShoppingMall,Manaíra Shopping,1400,
+property,prop-43445141,School,Escola Municipal Mangabeira,1100,
+property,prop-43445141,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-43445141,ShoppingMall,Mangabeira Shopping,1300,
+property,prop-43416833,School,Colégio GEO João Pessoa,800,10
+property,prop-43416833,Hospital,Hospital Nossa Senhora das Neves,900,12
+property,prop-43416833,Beach,Praia de Tambaú,300,4
+property,prop-43416833,ShoppingMall,Manaíra Shopping,1300,
+property,prop-43416833,Park,Parque Cabo Branco,1400,
+property,prop-32115084,School,Colégio PIO XI,1000,13
+property,prop-32115084,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-32115084,Beach,Praia do Bessa,600,8
+property,prop-32115084,ShoppingMall,Manaíra Shopping,1500,
+property,prop-30647089,School,Colégio PIO XI,1000,13
+property,prop-30647089,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-30647089,Beach,Praia do Bessa,600,8
+property,prop-30647089,ShoppingMall,Manaíra Shopping,1500,
+property,prop-42118357,School,Colégio PIO XI,900,12
+property,prop-42118357,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-42118357,Beach,Praia do Bessa,800,10
+property,prop-42118357,Park,Parque Cabo Branco,1400,
+property,prop-42118357,ShoppingMall,Manaíra Shopping,1400,
+property,prop-31595104,School,Colégio GEO João Pessoa,1000,13
+property,prop-31595104,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-31595104,Beach,Praia de Cabo Branco,300,4
+property,prop-31595104,Park,Parque Cabo Branco,700,9
+property,prop-43445908,School,Escola Municipal Mangabeira,1200,
+property,prop-43445908,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-21144555,University,UFPB,900,12
+property,prop-21144555,School,Escola Estadual José Peregrino,700,9
+property,prop-21144555,Hospital,Hospital Universitário Lauro Wanderley,1200,
+property,prop-21144555,ShoppingMall,Shopping Sul,1400,
+property,prop-31624788,School,Colégio PIO XI,900,12
+property,prop-31624788,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-31624788,Beach,Praia do Bessa,800,10
+property,prop-31624788,Park,Parque Cabo Branco,1400,
+property,prop-31624788,ShoppingMall,Manaíra Shopping,1400,
+property,prop-30528301,School,Escola Municipal Antônio Santos,1000,13
+property,prop-30528301,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1400,
+property,prop-30528301,ShoppingMall,Mangabeira Shopping,1500,
+property,prop-45014169,School,Escola Municipal Mangabeira,1200,
+property,prop-45014169,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-43833882,School,Colégio PIO XI,900,12
+property,prop-43833882,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-43833882,Beach,Praia do Bessa,800,10
+property,prop-43833882,Park,Parque Cabo Branco,1400,
+property,prop-43833882,ShoppingMall,Manaíra Shopping,1400,
+property,prop-6488700,School,Escola Municipal Mangabeira,1400,
+property,prop-6488700,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-6488700,Beach,Praia de Jacarapé,1400,
+property,prop-32591110,School,Colégio Motiva,800,10
+property,prop-32591110,Hospital,Hospital Memorial São Francisco,1000,
+property,prop-32591110,Beach,Praia de Manaíra,900,12
+property,prop-40145882,School,Colégio Motiva,900,12
+property,prop-40145882,Hospital,Hospital Memorial São Francisco,1200,
+property,prop-40145882,Beach,Praia de Manaíra,1000,13
+property,prop-40145882,ShoppingMall,Manaíra Shopping,1300,
+property,prop-34625094,School,Colégio Motiva,900,12
+property,prop-34625094,Hospital,Hospital Memorial São Francisco,1200,
+property,prop-34625094,Beach,Praia de Manaíra,1000,13
+property,prop-34625094,ShoppingMall,Manaíra Shopping,1300,
+property,prop-44283095,School,Colégio PIO XI,900,12
+property,prop-44283095,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-44283095,Beach,Praia do Bessa,800,10
+property,prop-44283095,Park,Parque Cabo Branco,1400,
+property,prop-44283095,ShoppingMall,Manaíra Shopping,1400,
+property,prop-41614785,University,UFPB,600,8
+property,prop-41614785,School,Escola Estadual José Peregrino,800,10
+property,prop-41614785,Hospital,Hospital Universitário Lauro Wanderley,900,12
+property,prop-41614785,ShoppingMall,Shopping Sul,1300,
+property,prop-42357248,University,UFPB,600,8
+property,prop-42357248,School,Escola Estadual José Peregrino,800,10
+property,prop-42357248,Hospital,Hospital Universitário Lauro Wanderley,900,12
+property,prop-42357248,ShoppingMall,Shopping Sul,1300,
+property,prop-38817725,School,Colégio Motiva,800,10
+property,prop-38817725,Hospital,Hospital Memorial São Francisco,1000,
+property,prop-38817725,Beach,Praia de Manaíra,900,12
+property,prop-44505609,School,Escola Municipal Mangabeira,900,12
+property,prop-44505609,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1400,
+property,prop-44505609,ShoppingMall,Mangabeira Shopping,1000,
+property,prop-43445188,School,Escola Municipal Mangabeira,1000,13
+property,prop-43445188,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-43445188,ShoppingMall,Mangabeira Shopping,1200,
+property,prop-43386148,School,Colégio Motiva,600,8
+property,prop-43386148,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-43386148,Beach,Praia de Manaíra,500,7
+property,prop-43386148,ShoppingMall,Manaíra Shopping,400,5
+property,prop-43386148,Park,Parque Solon de Lucena,1500,
+property,prop-44310863,School,Colégio PIO XI,900,12
+property,prop-44310863,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-44310863,Beach,Praia do Bessa,800,10
+property,prop-44310863,Park,Parque Cabo Branco,1400,
+property,prop-44310863,ShoppingMall,Manaíra Shopping,1400,
+property,prop-38487047,University,UFPB,600,8
+property,prop-38487047,School,Escola Estadual José Peregrino,800,10
+property,prop-38487047,Hospital,Hospital Universitário Lauro Wanderley,900,12
+property,prop-38487047,ShoppingMall,Shopping Sul,1300,
+property,prop-6221804,School,Escola Municipal Antônio Santos,700,9
+property,prop-6221804,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1300,
+property,prop-6221804,ShoppingMall,Shopping Sul,1400,
+property,prop-43770500,School,Escola Municipal Mangabeira,1400,
+property,prop-43770500,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-43770500,Beach,Praia de Jacarapé,1400,
+property,prop-39903553,University,UFPB,1200,15
+property,prop-39903553,School,Escola Municipal Augusto dos Anjos,700,9
+property,prop-39903553,Hospital,Hospital Universitário Lauro Wanderley,1400,
+property,prop-39903553,ShoppingMall,Shopping Sul,1000,
+property,prop-24857190,School,Colégio Motiva,600,8
+property,prop-24857190,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-24857190,Beach,Praia de Manaíra,500,7
+property,prop-24857190,ShoppingMall,Manaíra Shopping,400,5
+property,prop-24857190,Park,Parque Solon de Lucena,1500,
+property,prop-43709928,School,Colégio GEO João Pessoa,1000,13
+property,prop-43709928,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-43709928,Beach,Praia de Cabo Branco,300,4
+property,prop-43709928,Park,Parque Cabo Branco,700,9
+property,prop-43795016,School,Escola Estadual Lyceu Paraibano,600,8
+property,prop-43795016,Hospital,Hospital Padre Zé,700,9
+property,prop-43795016,Park,Parque Solon de Lucena,900,12
+property,prop-43795016,ShoppingMall,Shopping Tambiá,800,
+property,prop-32114753,School,Colégio Motiva,600,8
+property,prop-32114753,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-32114753,Beach,Praia de Manaíra,500,7
+property,prop-32114753,ShoppingMall,Manaíra Shopping,400,5
+property,prop-32114753,Park,Parque Solon de Lucena,1500,
+property,prop-43891872,School,Colégio Motiva,600,8
+property,prop-43891872,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-43891872,Beach,Praia de Manaíra,500,7
+property,prop-43891872,ShoppingMall,Manaíra Shopping,400,5
+property,prop-43891872,Park,Parque Solon de Lucena,1500,
+property,prop-30096787,School,Colégio PIO XI,900,12
+property,prop-30096787,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-30096787,Beach,Praia do Bessa,800,10
+property,prop-30096787,Park,Parque Cabo Branco,1400,
+property,prop-30096787,ShoppingMall,Manaíra Shopping,1400,
+property,prop-39694074,School,Colégio Motiva,600,8
+property,prop-39694074,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-39694074,Beach,Praia de Manaíra,500,7
+property,prop-39694074,ShoppingMall,Manaíra Shopping,400,5
+property,prop-39694074,Park,Parque Solon de Lucena,1500,
+property,prop-45048749,School,Escola Municipal Mangabeira,1200,
+property,prop-45048749,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-44165503,School,Colégio PIO XI,1000,13
+property,prop-44165503,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-44165503,Beach,Praia do Bessa,600,8
+property,prop-44165503,ShoppingMall,Manaíra Shopping,1500,
+property,prop-30647718,School,Colégio Motiva,900,12
+property,prop-30647718,Hospital,Hospital Memorial São Francisco,1200,
+property,prop-30647718,Beach,Praia de Manaíra,1000,13
+property,prop-30647718,ShoppingMall,Manaíra Shopping,1300,
+property,prop-43261377,School,Colégio GEO João Pessoa,1000,13
+property,prop-43261377,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-43261377,Beach,Praia de Cabo Branco,300,4
+property,prop-43261377,Park,Parque Cabo Branco,700,9
+property,prop-39717469,School,Colégio GEO João Pessoa,1000,13
+property,prop-39717469,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-39717469,Beach,Praia de Cabo Branco,300,4
+property,prop-39717469,Park,Parque Cabo Branco,700,9
+property,prop-32114855,School,Colégio PIO XI,1000,13
+property,prop-32114855,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-32114855,Beach,Praia do Bessa,600,8
+property,prop-32114855,ShoppingMall,Manaíra Shopping,1500,
+property,prop-43646042,School,Colégio Motiva,600,8
+property,prop-43646042,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-43646042,Beach,Praia de Manaíra,500,7
+property,prop-43646042,ShoppingMall,Manaíra Shopping,400,5
+property,prop-43646042,Park,Parque Solon de Lucena,1500,
+property,prop-39952339,School,Colégio GEO João Pessoa,800,10
+property,prop-39952339,Hospital,Hospital Samaritano,1400,
+property,prop-39952339,ShoppingMall,Pátio Altiplano,600,8
+property,prop-39952339,Beach,Praia de Cabo Branco,1400,
+property,prop-44283155,School,Colégio Motiva,600,8
+property,prop-44283155,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-44283155,Beach,Praia de Manaíra,500,7
+property,prop-44283155,ShoppingMall,Manaíra Shopping,400,5
+property,prop-44283155,Park,Parque Solon de Lucena,1500,
+property,prop-43757285,School,Colégio PIO XI,1000,13
+property,prop-43757285,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-43757285,Beach,Praia do Bessa,600,8
+property,prop-43757285,ShoppingMall,Manaíra Shopping,1500,
+property,prop-25583289,School,Colégio PIO XI,900,12
+property,prop-25583289,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-25583289,Beach,Praia do Bessa,800,10
+property,prop-25583289,Park,Parque Cabo Branco,1400,
+property,prop-25583289,ShoppingMall,Manaíra Shopping,1400,
+property,prop-43392318,School,Colégio Motiva,600,8
+property,prop-43392318,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-43392318,Beach,Praia de Manaíra,500,7
+property,prop-43392318,ShoppingMall,Manaíra Shopping,400,5
+property,prop-43392318,Park,Parque Solon de Lucena,1500,
+property,prop-35771536,School,Escola Municipal Antônio Santos,900,12
+property,prop-35771536,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1300,
+property,prop-35771536,ShoppingMall,Mangabeira Shopping,1100,
+property,prop-32115015,School,Colégio PIO XI,900,12
+property,prop-32115015,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-32115015,Beach,Praia do Bessa,800,10
+property,prop-32115015,Park,Parque Cabo Branco,1400,
+property,prop-32115015,ShoppingMall,Manaíra Shopping,1400,
+property,prop-34815991,School,Colégio GEO João Pessoa,800,10
+property,prop-34815991,Hospital,Hospital Nossa Senhora das Neves,900,12
+property,prop-34815991,Beach,Praia de Tambaú,300,4
+property,prop-34815991,ShoppingMall,Manaíra Shopping,1300,
+property,prop-34815991,Park,Parque Cabo Branco,1400,
+property,prop-42867592,School,Escola Estadual Lyceu Paraibano,700,9
+property,prop-42867592,Hospital,Hospital Padre Zé,600,8
+property,prop-42867592,ShoppingMall,Shopping Tambiá,900,
+property,prop-42867592,Park,Parque Solon de Lucena,1200,
+property,prop-44877870,University,UFPB,900,12
+property,prop-44877870,School,Escola Estadual José Peregrino,700,9
+property,prop-44877870,Hospital,Hospital Universitário Lauro Wanderley,1200,
+property,prop-44877870,ShoppingMall,Shopping Sul,1400,
+property,prop-38729812,School,Colégio GEO João Pessoa,800,10
+property,prop-38729812,Hospital,Hospital Nossa Senhora das Neves,900,12
+property,prop-38729812,Beach,Praia de Tambaú,300,4
+property,prop-38729812,ShoppingMall,Manaíra Shopping,1300,
+property,prop-38729812,Park,Parque Cabo Branco,1400,
+property,prop-43634136,School,Escola Municipal Antônio Santos,700,9
+property,prop-43634136,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1300,
+property,prop-43634136,ShoppingMall,Shopping Sul,1400,
+property,prop-16478275,School,Escola Municipal Mangabeira,1400,
+property,prop-16478275,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-16478275,Beach,Praia de Jacarapé,1400,
+property,prop-43764347,School,Colégio PIO XI,1000,13
+property,prop-43764347,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-43764347,Beach,Praia do Bessa,600,8
+property,prop-43764347,ShoppingMall,Manaíra Shopping,1500,
+property,prop-32175406,School,Colégio Motiva,600,8
+property,prop-32175406,Hospital,Hospital Memorial São Francisco,900,12
+property,prop-32175406,Beach,Praia de Manaíra,500,7
+property,prop-32175406,ShoppingMall,Manaíra Shopping,400,5
+property,prop-32175406,Park,Parque Solon de Lucena,1500,
+property,prop-44684615,School,Colégio PIO XI,900,12
+property,prop-44684615,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-44684615,Beach,Praia do Bessa,800,10
+property,prop-44684615,Park,Parque Cabo Branco,1400,
+property,prop-44684615,ShoppingMall,Manaíra Shopping,1400,
+property,prop-41705765,School,Colégio PIO XI,900,12
+property,prop-41705765,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-41705765,Beach,Praia do Bessa,800,10
+property,prop-41705765,Park,Parque Cabo Branco,1400,
+property,prop-41705765,ShoppingMall,Manaíra Shopping,1400,
+property,prop-6164985,School,Escola Municipal Mangabeira,1400,
+property,prop-6164985,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1500,
+property,prop-6164985,Beach,Praia de Jacarapé,1400,
+property,prop-43720007,School,Colégio PIO XI,1000,13
+property,prop-43720007,Hospital,Hospital Nossa Senhora das Neves,1400,
+property,prop-43720007,Beach,Praia do Bessa,600,8
+property,prop-43720007,ShoppingMall,Manaíra Shopping,1500,
+property,prop-30096764,School,Colégio GEO João Pessoa,800,10
+property,prop-30096764,Hospital,Hospital Samaritano,1400,
+property,prop-30096764,ShoppingMall,Pátio Altiplano,600,8
+property,prop-30096764,Beach,Praia de Cabo Branco,1400,
+property,prop-38814301,School,Escola Municipal Antônio Santos,700,9
+property,prop-38814301,Hospital,Hospital de Emergência e Trauma Senador Humberto Lucena,1300,
+property,prop-38814301,ShoppingMall,Shopping Sul,1400,
+property,prop-44877841,School,Colégio PIO XI,900,12
+property,prop-44877841,Hospital,Hospital Nossa Senhora das Neves,1500,
+property,prop-44877841,Beach,Praia do Bessa,800,10
+property,prop-44877841,Park,Parque Cabo Branco,1400,
+property,prop-44877841,ShoppingMall,Manaíra Shopping,1400,
+property,prop-42489146,School,Colégio PIO XI,700,9
+property,prop-42489146,Hospital,Hospital Samaritano,600,8
+property,prop-42489146,ShoppingMall,Manaíra Shopping,1200,
+property,prop-18853855,School,Colégio GEO João Pessoa,1000,13
+property,prop-18853855,Hospital,Hospital Nossa Senhora das Neves,1300,
+property,prop-18853855,Beach,Praia de Cabo Branco,300,4
+property,prop-18853855,Park,Parque Cabo Branco,700,9
+neighborhood,Manaíra,Beach,Praia de Manaíra,500,
+neighborhood,Cabo Branco,Beach,Praia de Cabo Branco,300,
+neighborhood,Tambaú,Beach,Praia de Tambaú,300,
+neighborhood,Bessa,Beach,Praia do Bessa,600,
+neighborhood,Jardim Oceania,Beach,Praia do Bessa,800,
+neighborhood,Bancários,University,UFPB,900,
+neighborhood,Jardim Cidade Universitária,University,UFPB,600,
+neighborhood,Jardim São Paulo,University,UFPB,1200,
