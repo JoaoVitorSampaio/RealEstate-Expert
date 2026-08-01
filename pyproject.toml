@@ -62,6 +62,11 @@ warn_unused_configs = true
 # phases that first import them (Doc 11 §5), to keep this config free of
 # unused sections.
 
+# LLM provider SDKs (phase 6, app/llm/) — imported lazily inside their adapters.
+[[tool.mypy.overrides]]
+module = ["openai", "anthropic", "ollama", "google.generativeai"]
+ignore_missing_imports = true
+
 # ── Pytest ────────────────────────────────────────────────────────────────────
 [tool.pytest.ini_options]
 testpaths = ["tests"]
