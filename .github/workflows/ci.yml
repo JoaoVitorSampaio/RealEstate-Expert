@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  quality:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Run Ruff Linter
+        run: poetry run ruff check app tests
+
+      - name: Run Ruff Format Check
+        run: poetry run ruff format --check app tests
+
+      - name: Run Mypy Type Checker
+        run: poetry run mypy app
+
+  test-unit:
+    name: Unit & Architecture Tests
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Run Unit Tests & Coverage
+        run: poetry run pytest tests/unit tests/architecture -v --cov=app --cov-report=term-missing --cov-report=xml
+
+  test-graph:
+    name: Graph & Integration Tests
+    runs-on: ubuntu-latest
+    needs: quality
+    services:
+      memgraph:
+        image: memgraph/memgraph-platform:2.21.0
+        ports:
+          - 7687:7687
+          - 7444:7444
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Run Integration Tests
+        run: poetry run pytest tests/integration -v
+        env:
+          MEMGRAPH_URI: bolt://localhost:7687
+          LLM_PROVIDER: openai
+          LLM_MODEL: gpt-4o-mini
+          EMBEDDING_PROVIDER: openai
+          EMBEDDING_MODEL: text-embedding-3-small
+          OPENAI_API_KEY: sk-dummy-key-for-ci
+          CHROMA_DIR: .chroma
+          API_BASE_URL: http://localhost:8000
