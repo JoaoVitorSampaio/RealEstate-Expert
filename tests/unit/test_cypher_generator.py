@@ -14,9 +14,14 @@ _SCHEMA = GraphSchema(
 )
 _INTENT = Intent(name="general_search", slots={})
 
-_VALID = '{"cypher": "MATCH (p:Property) WHERE p.price_rent <= $budget RETURN p", "params": {"budget": 2000}}'
+_VALID = (
+    '{"cypher": "MATCH (p:Property) WHERE p.price_rent <= $budget RETURN p", '
+    '"params": {"budget": 2000}}'
+)
 _UNKNOWN_LABEL = '{"cypher": "MATCH (x:Dragon) RETURN x", "params": {}}'
-_INLINE_LITERAL = '{"cypher": "MATCH (p:Property) WHERE p.pets_allowed = \'sim\' RETURN p", "params": {}}'
+_INLINE_LITERAL = (
+    '{"cypher": "MATCH (p:Property) WHERE p.pets_allowed = \'sim\' RETURN p", "params": {}}'
+)
 
 
 def _gen(*responses: str) -> tuple[CypherGenerator, FakeLLMClient]:

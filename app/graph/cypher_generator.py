@@ -39,7 +39,8 @@ class CypherGenerator:
         self, question: str, intent: Intent, schema: GraphSchema, *, row_limit: int
     ) -> GeneratedCypher | None:
         prompt = self._build_prompt(question, intent, schema)
-        result, error = self._attempt(self._llm.complete(prompt, temperature=0.0), schema, row_limit)
+        completion = self._llm.complete(prompt, temperature=0.0)
+        result, error = self._attempt(completion, schema, row_limit)
         if result is not None:
             return result
 
@@ -47,7 +48,8 @@ class CypherGenerator:
             f"{prompt}\n\nSua consulta anterior foi rejeitada ({error}). "
             "Gere uma nova consulta corrigindo o problema."
         )
-        result, _ = self._attempt(self._llm.complete(retry_prompt, temperature=0.0), schema, row_limit)
+        completion = self._llm.complete(retry_prompt, temperature=0.0)
+        result, _ = self._attempt(completion, schema, row_limit)
         return result
 
     def _attempt(

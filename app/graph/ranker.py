@@ -65,7 +65,8 @@ def _family_score(entity: Entity) -> float:
 
 def _investment_score(entity: Entity) -> float:
     w_appr, w_infra, w_builder = _INVESTMENT_W
-    appreciation = min(max(_num(entity, "appreciation_rate_yoy", 0.0), 0.0) / _MAX_APPRECIATION_PCT, 1.0)
+    raw_appreciation = max(_num(entity, "appreciation_rate_yoy", 0.0), 0.0)
+    appreciation = min(raw_appreciation / _MAX_APPRECIATION_PCT, 1.0)
     infrastructure = _num(entity, "infrastructure_index", 0.0) / _INDEX_SCALE
     builder = _num(entity, "reputation_score", 0.0) / _INDEX_SCALE
     return w_appr * appreciation + w_infra * infrastructure + w_builder * builder
@@ -92,7 +93,7 @@ _SCORERS: dict[IntentName, Callable[[Entity], float]] = {
 
 def _num(entity: Entity, key: str, default: float) -> float:
     value: Any = entity.properties.get(key)
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, int | float):
         return default
     return float(value)
 
@@ -100,6 +101,6 @@ def _num(entity: Entity, key: str, default: float) -> float:
 def _price(entity: Entity) -> float:
     for key in ("price_rent", "price_sale"):
         value = entity.properties.get(key)
-        if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if isinstance(value, int | float) and not isinstance(value, bool):
             return float(value)
     return math.inf
