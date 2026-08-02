@@ -10,6 +10,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
+from app.models.evidence import GraphEvidence
 from app.repositories.ports import GraphRow, GraphSchema, RetrievedChunk
 
 __all__ = ["FakeDocumentRetriever", "FakeGraphRepository", "FakeLLMClient"]
@@ -47,10 +48,13 @@ class FakeGraphRepository:
         self,
         rows: list[GraphRow] | None = None,
         schema: GraphSchema | None = None,
+        evidence: GraphEvidence | None = None,
     ) -> None:
         self._rows = list(rows or [])
         self._schema = schema or GraphSchema(labels=[], relationship_types=[], property_keys=[])
+        self._evidence = evidence
         self.executed: list[tuple[str, dict[str, Any]]] = []
+        self.expansions: list[tuple[str, str, Any]] = []
 
     def execute_read(self, cypher: str, params: Mapping[str, Any] | None = None) -> list[GraphRow]:
         self.executed.append((cypher, dict(params or {})))
@@ -58,6 +62,25 @@ class FakeGraphRepository:
 
     def fetch_schema(self) -> GraphSchema:
         return self._schema
+
+    def expand_1hop(self, label: str, key_property: str, key_value: Any) -> GraphEvidence:
+        self.expansions.append((label, key_property, key_value))
+        if self._evidence is not None:
+            return self._evidence
+        return GraphEvidence(
+            cypher_executed=(
+                f"MATCH (n:`{label}` {{{key_property}: $key_value}})\n"
+                "OPTIONAL MATCH (n)-[r]-(m)\n"
+                "RETURN n, r, m"
+            ),
+            params={"key_value": key_value},
+            entities=[],
+            relationships=[],
+            paths=[],
+            row_count=0,
+            not_found=True,
+            not_found_reason=f"Node :{label} {{{key_property}: '{key_value}'}} not found",
+        )
 
 
 class FakeDocumentRetriever:
