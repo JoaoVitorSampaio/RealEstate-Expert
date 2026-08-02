@@ -51,7 +51,18 @@ async def ask_question(
             raise ProfileNotFoundError(request.profile_id)
 
     # 3. Execute ask_service in worker thread to prevent event loop blocking
+    print(f"\n[API] PERGUNTA RECEBIDA: {request.question!r}")
+    if request.profile_id:
+        print(f"[API] Perfil selecionado: {request.profile_id}")
+    print("[API] Orquestrando ExpertFlow via LangGraph (GraphRAG + Vector RAG)...")
+
     answer = await asyncio.to_thread(ask_service.ask, request.question)
+
+    print(f"[API] Resposta gerada! Confianca: {answer.confidence.upper()}")
+    if answer.trace:
+        print(f"[API] Intencao: {answer.trace.intent_classified} | Entidades do Grafo: {answer.trace.entities_count} | Chunks de Doc: {answer.trace.doc_chunks_count}")
+        if answer.trace.cypher_executed:
+            print(f"[API] Cypher executada: {answer.trace.cypher_executed}")
 
     # 4. Map GroundedAnswer to AskResponse schema
     trace_schema: TraceSchema | None = None

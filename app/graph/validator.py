@@ -103,9 +103,13 @@ def _check_schema(query: str, schema: GraphSchema) -> None:
     rel_types = set(schema.relationship_types)
     props = set(schema.property_keys)
 
-    type_tokens = set(_TYPE_RE.findall(query))
-    for bracket in _BRACKET_RE.findall(query):
-        type_tokens.update(_REL_TOKEN_RE.findall(bracket))
+    type_tokens: set[str] = set()
+    # Match labels and relationship types specified after ':' (starts with uppercase [A-Z])
+    for colon_match in re.findall(r":\s*([A-Z]\w*(?:\s*\|\s*[A-Z]\w*)*)", query):
+        for token in colon_match.split("|"):
+            token = token.strip()
+            if token:
+                type_tokens.add(token)
 
     for token in type_tokens:
         if token in labels or token in rel_types:
