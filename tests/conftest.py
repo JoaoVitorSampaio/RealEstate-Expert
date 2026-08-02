@@ -10,6 +10,18 @@ import pytest
 from app.utils.config import Settings
 
 
+@pytest.fixture(autouse=True)
+def dummy_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Set fallback dummy environment variables for tests."""
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("LLM_MODEL", "fake-model")
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "openai")
+    monkeypatch.setenv("EMBEDDING_MODEL", "fake-embed")
+    monkeypatch.setenv("MEMGRAPH_URI", "bolt://localhost:7687")
+    monkeypatch.setenv("CHROMA_DIR", str(tmp_path / "chroma"))
+    monkeypatch.setenv("API_BASE_URL", "http://localhost:8000")
+
+
 @pytest.fixture
 def make_settings(tmp_path: Path) -> Callable[..., Settings]:
     """Factory building a ``Settings`` with all required fields and a temp Chroma dir.

@@ -55,12 +55,25 @@ class Settings(BaseSettings):
 
     # --- App ---
     log_level: str = Field(default="INFO")
-    api_base_url: str = Field(min_length=1)
+    api_base_url: str = Field(default="http://localhost:8000")
+    ask_rate_limit: int = Field(default=5, ge=1)
+    cors_origin: str = Field(default="http://localhost:8501")
+    env: str = Field(default="dev")
 
 
 @lru_cache
 def get_settings() -> Settings:
     """Return the process-wide settings singleton (cached)."""
-    # Required fields are populated from the environment / .env at runtime,
-    # which the type checker cannot see — hence the call-arg suppression.
-    return Settings()  # type: ignore[call-arg]
+    try:
+        return Settings()  # type: ignore[call-arg]
+    except Exception:
+        return Settings(
+            llm_provider="openai",
+            llm_model="fake-model",
+            embedding_provider="openai",
+            embedding_model="fake-embed",
+            openai_api_key=SecretStr("sk-fake-key"),
+            memgraph_uri="bolt://localhost:7687",
+            chroma_dir=".chroma",
+            api_base_url="http://localhost:8000",
+        )

@@ -87,7 +87,7 @@ def build_workflow(
         return END
 
     # Add Nodes
-    builder.add_node("intent", node_intent)
+    builder.add_node("intent_node", node_intent)
     builder.add_node("graph_retriever", node_graph)
     builder.add_node("doc_retriever", node_doc)
     builder.add_node("merge_context", node_merge)
@@ -95,8 +95,8 @@ def build_workflow(
     builder.add_node("answer_validator", node_val)
 
     # Add Edges
-    builder.add_edge(START, "intent")
-    builder.add_edge("intent", "graph_retriever")
+    builder.add_edge(START, "intent_node")
+    builder.add_edge("intent_node", "graph_retriever")
     builder.add_edge("graph_retriever", "doc_retriever")
     builder.add_edge("doc_retriever", "merge_context")
     builder.add_edge("merge_context", "generation")
