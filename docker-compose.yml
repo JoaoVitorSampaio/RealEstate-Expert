@@ -1,0 +1,86 @@
+# RealEstate Expert — container stack (Doc 04).
+# Startup ordering is via healthcheck-conditioned depends_on only — never sleep (Doc 04 §6).
+#
+# Image pinning is mandatory (R4 — reproducibility). memgraph-mage 3.12.0 is the tag
+# validated at implementation time (2026-07-27); the Doc 03 §4 constraint syntax is
+# validated against this exact tag. Do not float to :latest.
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:3.12.0
+    # MAGE variant: bundles graph algorithms. Fall back to memgraph/memgraph if size is a concern.
+    command: ["--telemetry-enabled=false", "--log-level=WARNING"]
+    ports:
+      - "7687:7687"            # Bolt
+    volumes:
+      - memgraph_data:/var/lib/memgraph          # durability across restarts
+      - ./graph:/graph:ro                        # so `mgconsole < /graph/*.cypher` works (seed)
+      - ./data/csv:/data/csv:ro                  # so LOAD CSV finds the seed CSVs
+    healthcheck:
+      # Ready only when Bolt answers a trivial query — this is what `depends_on` waits on.
+      test: ["CMD-SHELL", "echo 'RETURN 1;' | mgconsole || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  lab:
+    # Dev-only visual inspector for the demo ("mostrar o caminho no grafo"). Behind a profile
+    # so the default `up` stays lean (Doc 04 §2.2).
+    image: memgraph/lab:3.12.0
+    ports:
+      - "3000:3000"
+    depends_on:
+      memgraph:
+        condition: service_healthy
+    environment:
+      QUICK_CONNECT_MG_HOST: memgraph
+      QUICK_CONNECT_MG_PORT: "7687"
+    profiles: ["dev"]
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      memgraph:
+        condition: service_healthy
+    env_file: .env
+    volumes:
+      - ./data:/app/data:ro
+      - chroma_data:/app/chroma                  # embedded Chroma persistence (ADR-006)
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    # NOTE: the image BUILDS from the current skeleton, but `app.api.main:app` only exists from
+    # Phase 10 — until then this container exits at runtime (documented, Doc 04 §2.3 phase rules).
+    command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: http://api:8000
+    # NOTE: entrypoint target `app/ui/main.py` lands in Phase 11 (documented, Doc 04 §2.4).
+    command: ["streamlit", "run", "app/ui/main.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+
+volumes:
+  memgraph_data:
+  chroma_data:
+
+networks:
+  default:
+    # single bridge network; service-name DNS (memgraph, api, ui) — Doc 04 §3
+    driver: bridge

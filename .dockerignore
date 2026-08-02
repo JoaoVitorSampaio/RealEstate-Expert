@@ -1,0 +1,31 @@
+# Build context hygiene — keep images small and reproducible (Doc 04).
+# VCS & tooling
+.git
+.gitignore
+.github
+.pre-commit-config.yaml
+
+# Python caches / local envs
+**/__pycache__
+**/*.pyc
+.venv
+**/.venv
+.mypy_cache
+.ruff_cache
+.pytest_cache
+*.egg-info
+
+# Data-curation tool and raw snapshots — not part of the runtime image (ADR-009)
+scrap
+graphify-out
+
+# Local secrets & editor
+.env
+.vscode
+.idea
+
+# Docs & tests are not needed to run the services
+docs
+project
+prompts
+tests
