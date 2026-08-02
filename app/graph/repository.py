@@ -80,9 +80,13 @@ class MemgraphRepository(GraphRepository):
             rels_res = tx.run("MATCH ()-[r]->() RETURN DISTINCT type(r) AS rel_type")
             rel_types = sorted({rec["rel_type"] for rec in rels_res if rec["rel_type"]})
 
-            # Property Keys
-            props_res = tx.run("MATCH (n) UNWIND keys(n) AS key RETURN DISTINCT key")
-            prop_keys = sorted({rec["key"] for rec in props_res if rec["key"]})
+            # Property Keys (Nodes & Relationships)
+            props_nodes = tx.run("MATCH (n) UNWIND keys(n) AS key RETURN DISTINCT key")
+            props_rels = tx.run("MATCH ()-[r]->() UNWIND keys(r) AS key RETURN DISTINCT key")
+            prop_keys = sorted(
+                {rec["key"] for rec in props_nodes if rec["key"]}
+                | {rec["key"] for rec in props_rels if rec["key"]}
+            )
 
             return GraphSchema(
                 labels=labels,

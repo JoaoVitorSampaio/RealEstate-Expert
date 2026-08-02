@@ -48,6 +48,10 @@ class GraphRetriever:
             )
 
         cypher, params = acquired
+        params = dict(params)
+        if "$row_limit" in cypher and "row_limit" not in params:
+            params["row_limit"] = self._row_limit
+
         rows = self._repository.execute_read(cypher, params)
         ranked = rank(intent.name, _rows_to_entities(rows), top_n=self._top_n)
         return GraphEvidence(
