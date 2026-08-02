@@ -26,7 +26,7 @@ from app.utils.config import Settings, get_settings
 @lru_cache
 def get_graph_repository() -> GraphRepository:
     """Return the process-wide MemgraphRepository singleton."""
-    return MemgraphRepository(get_settings())
+    return MemgraphRepository()
 
 
 @lru_cache
