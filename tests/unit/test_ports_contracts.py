@@ -5,6 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
+from app.graph.repository import MemgraphRepository
+from app.models.evidence import Entity, GraphEvidence
 from app.repositories.ports import (
     DocumentRetriever,
     GraphRepository,
@@ -19,6 +21,11 @@ def test_fakes_satisfy_their_protocols() -> None:
     assert isinstance(FakeGraphRepository(), GraphRepository)
     assert isinstance(FakeDocumentRetriever(), DocumentRetriever)
     assert isinstance(FakeLLMClient(), LLMClient)
+
+
+def test_memgraph_repository_satisfies_graph_repository_protocol() -> None:
+    """Verify MemgraphRepository satisfies GraphRepository protocol signature."""
+    assert issubclass(MemgraphRepository, GraphRepository)
 
 
 def test_fake_llm_scripts_responses_and_records_prompts() -> None:
@@ -42,6 +49,23 @@ def test_fake_graph_repository_returns_rows_and_records_params() -> None:
     assert repo.execute_read("MATCH (n) RETURN n LIMIT 1", {"budget": 2000}) == [{"n": 1}]
     assert repo.executed == [("MATCH (n) RETURN n LIMIT 1", {"budget": 2000})]
     assert repo.fetch_schema().labels == ["Property"]
+
+
+def test_fake_graph_repository_expand_1hop() -> None:
+    canned_evidence = GraphEvidence(
+        cypher_executed="MATCH (n) ...",
+        params={"key_value": "prop-001"},
+        entities=[Entity(label="Property", key="prop-001", properties={"name": "Apto"})],
+        paths=[["Property(prop-001)"]],
+        row_count=1,
+        not_found=False,
+    )
+    repo = FakeGraphRepository(evidence=canned_evidence)
+
+    ev = repo.expand_1hop("Property", "id", "prop-001")
+
+    assert ev == canned_evidence
+    assert repo.expansions == [("Property", "id", "prop-001")]
 
 
 def test_fake_document_retriever_respects_top_k() -> None:

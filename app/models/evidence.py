@@ -1,13 +1,12 @@
-"""Graph evidence model produced by the GraphRAG retriever (Doc 06 §4).
+"""Evidence and grounding models produced by GraphRAG/RAG retrievers (Doc 06 §4, Doc 08 §3).
 
-``GraphEvidence`` is the authoritative-source payload the Context Builder (Doc 06
-§6) turns into the grounding block. Entities carry an optional ``score`` set by
-the ranker (Doc 06 §5).
+Defines ``Entity``, ``Relationship``, ``GraphEvidence``, ``DocChunk``, ``DocEvidence``,
+``Trace``, and ``GroundedAnswer``.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -49,21 +48,30 @@ class GraphEvidence(BaseModel):
     not_found_reason: str | None = None
 
 
-class Chunk(BaseModel):
-    """A document fragment cited as complementary evidence (``D#``; Doc 07 §3)."""
+# ---------------------------------------------------------------------------
+# Document evidence
+# ---------------------------------------------------------------------------
+
+
+class DocChunk(BaseModel):
+    """A document chunk cited as evidence (``D#`` in the context block)."""
 
     model_config = ConfigDict(frozen=True)
 
-    id: str
+    id: str = "D1"
     text: str
-    source_file: str
-    doc_type: str
-    section: str
-    score: float
+    doc_type: str = "general"
+    source_file: str = ""
+    section: str = ""  # heading breadcrumb from Phase 8 chunking
+    score: float = 0.0
+
+
+# Backward-compatible alias so Phase 8 imports (``from … import Chunk``) keep working.
+Chunk = DocChunk
 
 
 class DocEvidence(BaseModel):
-    """Result of document retrieval (Doc 07 §3) — the ``fonte complementar`` block.
+    """Retrieved document chunks payload (Doc 07 §3-4).
 
     ``not_found`` is true when the intent has no document branch or when every
     candidate chunk fell below the similarity threshold (weak chunks are dropped,
@@ -72,6 +80,42 @@ class DocEvidence(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    chunks: list[Chunk] = Field(default_factory=list)
-    query_used: str = ""
+    chunks: list[DocChunk] = Field(default_factory=list)
+    query_used: str = ""  # reformulated query from Phase 8 retriever
     not_found: bool = False
+    not_found_reason: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Grounded answer
+# ---------------------------------------------------------------------------
+
+
+class Trace(BaseModel):
+    """Execution trace metadata for transparency UI panel (Doc 06 §7)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    intent_classified: str = "general_search"
+    slots: dict[str, Any] = Field(default_factory=dict)
+    cypher_executed: str = ""
+    cypher_params: dict[str, Any] = Field(default_factory=dict)
+    entities_count: int = 0
+    doc_chunks_count: int = 0
+    confidence: Literal["Alto", "Médio", "Baixo"] = "Baixo"
+    validation_verdict: str = "PASSED"
+
+
+class GroundedAnswer(BaseModel):
+    """Parsed structured answer produced by the Expert Agent (Doc 08 §3)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    text: str
+    entities_used: list[str] = Field(default_factory=list)
+    relationships_used: list[str] = Field(default_factory=list)
+    graph_paths: list[str] = Field(default_factory=list)
+    confidence: Literal["Alto", "Médio", "Baixo"] = "Baixo"
+    confidence_reason: str = ""
+    sources: list[str] = Field(default_factory=list)
+    trace: Trace | None = None
