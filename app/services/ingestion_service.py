@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
-from typing import Any, Type
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -32,7 +32,11 @@ from app.models.entities import (
     UniversityPOIRow,
     UserProfileRow,
 )
-from app.repositories.ports import GraphRepository
+from app.repositories.ports import GraphRepository, LLMClient
+from app.utils.config import Settings
+
+if TYPE_CHECKING:
+    from app.rag.indexer import IndexReport
 
 
 class IngestionReport(BaseModel):
@@ -48,7 +52,7 @@ class IngestionReport(BaseModel):
 
 
 # Mapping of CSV filename to its validation Pydantic model
-CSV_MODEL_MAP: dict[str, Type[BaseModel]] = {
+CSV_MODEL_MAP: dict[str, type[BaseModel]] = {
     "cities.csv": CityRow,
     "neighborhoods.csv": NeighborhoodRow,
     "condominiums.csv": CondominiumRow,
@@ -139,7 +143,9 @@ class IngestionService:
             # 2. Neighborhoods coverage check (>= 8 neighborhoods)
             neighborhoods_count = row_counts.get("neighborhoods.csv", 0)
             if neighborhoods_count < 8:
-                errors.append(f"Coverage error: expected >= 8 neighborhoods, got {neighborhoods_count}")
+                errors.append(
+                    f"Coverage error: expected >= 8 neighborhoods, got {neighborhoods_count}"
+                )
 
             return IngestionReport(
                 success=len(errors) == 0,
@@ -157,3 +163,19 @@ class IngestionService:
                 file_row_counts={},
                 errors=[str(e)],
             )
+
+    def index_documents(
+        self,
+        documents_dir: Path = Path("data/documents"),
+        *,
+        embedder: LLMClient,
+        settings: Settings,
+    ) -> IndexReport:
+        """Index the RAG document base into Chroma (Doc 07 §2).
+
+        Thin wiring over ``DocumentIndexer``, imported lazily so graph-only
+        seeding never pays the ``chromadb`` import cost. Returns the report.
+        """
+        from app.rag.indexer import DocumentIndexer
+
+        return DocumentIndexer(settings, embedder).index(documents_dir)

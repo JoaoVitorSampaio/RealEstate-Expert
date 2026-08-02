@@ -48,6 +48,11 @@ class GraphEvidence(BaseModel):
     not_found_reason: str | None = None
 
 
+# ---------------------------------------------------------------------------
+# Document evidence
+# ---------------------------------------------------------------------------
+
+
 class DocChunk(BaseModel):
     """A document chunk cited as evidence (``D#`` in the context block)."""
 
@@ -57,17 +62,33 @@ class DocChunk(BaseModel):
     text: str
     doc_type: str = "general"
     source_file: str = ""
+    section: str = ""  # heading breadcrumb from Phase 8 chunking
     score: float = 0.0
 
 
+# Backward-compatible alias so Phase 8 imports (``from … import Chunk``) keep working.
+Chunk = DocChunk
+
+
 class DocEvidence(BaseModel):
-    """Retrieved document chunks payload (Doc 07 §4)."""
+    """Retrieved document chunks payload (Doc 07 §3-4).
+
+    ``not_found`` is true when the intent has no document branch or when every
+    candidate chunk fell below the similarity threshold (weak chunks are dropped,
+    never padded — Doc 07 §3).
+    """
 
     model_config = ConfigDict(frozen=True)
 
     chunks: list[DocChunk] = Field(default_factory=list)
+    query_used: str = ""  # reformulated query from Phase 8 retriever
     not_found: bool = False
     not_found_reason: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# Grounded answer
+# ---------------------------------------------------------------------------
 
 
 class Trace(BaseModel):
