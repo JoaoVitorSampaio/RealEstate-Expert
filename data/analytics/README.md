@@ -29,21 +29,26 @@ eventual **serviço de ML futuro** — que o kit prevê entrando pela porta `Evi
 ## Como usar corretamente (notas do autor da base)
 
 1. **`url_anuncio` é identificador, não feature** — descarte antes de treinar / de correlacionar.
-2. **Não faça split aleatório.** O mesmo apartamento físico aparece em até 7 anúncios. Agrupe por
-   **assinatura física** (a função exata está no `dataset.py` do autor — **ainda não importado**;
-   a aproximação daqui super-mescla). Sem isso, a métrica mede memorização.
+2. **Não faça split aleatório.** O mesmo apartamento físico aparece em vários anúncios. Agrupe por
+   **assinatura física** (`preço‰|área|quartos|banheiros|garagens`) — a função de `dataset.py` está
+   **replicada** em `correlation_analysis.py::assinatura_imovel`. Sem isso, a métrica mede memorização.
 3. **Nulos são de propósito** (`iptu` ~80%, `area_total` ~61%, `suites` ~47%, `condominio` ~54%).
    A imputação fica **dentro do Pipeline, depois do split** — nunca antes.
 
-## Achados da T4 (preliminar — ver `correlation_report.md`)
+## Achados da T4 (ver `correlation_report.md`)
+
+Correlação na base **deduplicada por assinatura física**: **14.224** imóveis únicos
+(1.393 grupos multi-anúncio / 3.156 anúncios; base com preço válido = 15.987).
 
 - **Nenhum par redundante** com |r| ≥ 0,80 → o conjunto de features é bastante ortogonal.
-- Correlações fortes esperadas: `preco_venda`~`area_util` (+0,74), `suites`~`banheiros` (+0,70),
-  comodidades de lazer entre si (piscina~churrasqueira +0,73, academia~salão de festas +0,70).
+- Correlações fortes esperadas: `area_util`~`area_total` (+0,76), `preco_venda`~`area_util` (+0,73),
+  `suites`~`banheiros` (+0,69), comodidades de lazer entre si (piscina~churrasqueira +0,73).
 - **Baixa informação:** `tipo_unidade_apartamento_tipo` (99,6% constante — só há apartamentos) → descartar.
-- ⚠️ Correlação na base completa; refazer na **deduplicada** quando chegar o `dataset.py`.
+
+> Obs.: o docstring do `dataset.py` cita 1.050 grupos / 2.328 anúncios; obtemos 1.393 / 3.156
+> porque este `features_matrix.csv` (16.162 linhas) é maior do que quando aquele número foi escrito.
+> A função de assinatura é idêntica (replicada verbatim).
 
 ## Pendências
 
-- [ ] Importar `dataset.py` (função de assinatura física) para dedup exato (~14,9k imóveis esperados) e refazer a T4.
 - [ ] Decisão de time: se algum dia esta base virar fonte do KG (Opção A), reconciliar com o seed curado.
