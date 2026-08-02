@@ -67,6 +67,14 @@ warn_unused_configs = true
 module = ["openai", "anthropic", "ollama", "google.generativeai"]
 ignore_missing_imports = true
 
+# Vector store + PDF parsing (phase 8, app/rag/) — treated as an untyped vendor
+# boundary (Any), like the LLM SDKs: chromadb ships strict, version-specific stubs
+# whose list-invariant signatures we don't want the app coupled to.
+[[tool.mypy.overrides]]
+module = ["chromadb", "chromadb.*", "pypdf"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
 # ── Pytest ────────────────────────────────────────────────────────────────────
 [tool.pytest.ini_options]
 testpaths = ["tests"]

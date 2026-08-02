@@ -47,3 +47,31 @@ class GraphEvidence(BaseModel):
     row_count: int = 0
     not_found: bool = False
     not_found_reason: str | None = None
+
+
+class Chunk(BaseModel):
+    """A document fragment cited as complementary evidence (``D#``; Doc 07 §3)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    text: str
+    source_file: str
+    doc_type: str
+    section: str
+    score: float
+
+
+class DocEvidence(BaseModel):
+    """Result of document retrieval (Doc 07 §3) — the ``fonte complementar`` block.
+
+    ``not_found`` is true when the intent has no document branch or when every
+    candidate chunk fell below the similarity threshold (weak chunks are dropped,
+    never padded — Doc 07 §3).
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    chunks: list[Chunk] = Field(default_factory=list)
+    query_used: str = ""
+    not_found: bool = False

@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     top_k_docs: int = Field(default=4, ge=1)
     chunk_size: int = Field(default=800, ge=1)
     chunk_overlap: int = Field(default=120, ge=0)
+    doc_score_threshold: float = Field(default=0.6, ge=0)
 
     # --- GraphRAG ---
     max_graph_hops: int = Field(default=2, ge=1)
