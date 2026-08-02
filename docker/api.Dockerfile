@@ -6,7 +6,7 @@
 # ── builder ───────────────────────────────────────────────────────────────────
 FROM python:3.12-slim AS builder
 
-ENV POETRY_VERSION=1.8.4 \
+ENV POETRY_VERSION=2.4.1 \
     POETRY_NO_INTERACTION=1 \
     POETRY_VIRTUALENVS_IN_PROJECT=1 \
     PIP_NO_CACHE_DIR=1
