@@ -1,0 +1,19 @@
+# Normalize line endings. Files consumed by Linux tooling (make, docker build, mgconsole,
+# shell) must stay LF regardless of the contributor's OS/autocrlf — CRLF breaks Makefile
+# recipes and shell scripts inside the containers (Doc 04 reproducibility, R4).
+* text=auto eol=lf
+
+Makefile        text eol=lf
+*.mk            text eol=lf
+Dockerfile      text eol=lf
+*.Dockerfile    text eol=lf
+*.sh            text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.cypher        text eol=lf
+*.py            text eol=lf
+
+# Binary assets — never touch.
+*.png binary
+*.jpg binary
+*.gz  binary
