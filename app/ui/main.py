@@ -5,7 +5,14 @@ Pure HTTP client talking exclusively to the FastAPI backend via ``APIClient``.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
 from typing import Any
+
+# Ensure project root is in sys.path when executed via `streamlit run app/ui/main.py`
+_ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+if str(_ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(_ROOT_DIR))
 
 import streamlit as st
 

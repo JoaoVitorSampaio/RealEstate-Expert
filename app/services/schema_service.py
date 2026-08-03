@@ -18,8 +18,8 @@ class SchemaService:
         self._cached_schema: GraphSchema | None = None
 
     def get_schema(self, force_reload: bool = False) -> GraphSchema:
-        """Return cached GraphSchema, reloading from repository if stale or forced."""
-        if self._cached_schema is None or force_reload:
+        """Return cached GraphSchema, reloading from repository if stale, empty, or forced."""
+        if self._cached_schema is None or force_reload or not self._cached_schema.labels:
             self._cached_schema = self._repository.fetch_schema()
         return self._cached_schema
 

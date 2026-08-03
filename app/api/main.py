@@ -122,10 +122,12 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=502, content=error_resp.model_dump())
 
     @app.exception_handler(GraphUnavailableError)
+    @app.exception_handler(ConnectionError)
+    @app.exception_handler(OSError)
     async def graph_unavailable_handler(
-        request: Request, exc: GraphUnavailableError
+        request: Request, exc: Exception
     ) -> JSONResponse:
-        error_resp = ErrorResponse(code=exc.code, detail=exc.message)
+        error_resp = ErrorResponse(code="graph_unavailable", detail="Memgraph indisponível. Verifique se o banco de dados está em execução.")
         return JSONResponse(status_code=503, content=error_resp.model_dump())
 
     @app.exception_handler(HTTPException)
