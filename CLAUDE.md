@@ -17,8 +17,9 @@ The LLM never answers from its own knowledge. Never implement `Question → LLM 
 1. `docs/00` … `docs/12` — master specification (lowest number wins on conflict)
 2. `docs/13-diagrams.md` + `docs/diagrams/`
 3. `docs/adr/` — accepted ADRs (001–006 reserved: Trilha B, amenities-as-nodes, template-first Cypher, KG-over-documents on conflict, EvidenceSource seam, embedded Chroma)
-4. `prompts/phase01–12.json` — implementation phase scopes
-5. `docs/handbook/`, `docs/requirements/`, `project/` — bootstrap artifacts
+4. `docs/handbook/`, `docs/requirements/`, `project/` — bootstrap artifacts
+
+> The per-phase scope specs (`prompts/phase01–12.json`, `_global.json`) were removed after all 12 implementation phases shipped; work is now issue-driven.
 
 Disagree with a spec? Write a `proposed` ADR and flag it. **Never silently rewrite approved documents.**
 
@@ -37,12 +38,12 @@ Disagree with a spec? Write a `proposed` ADR and flag it. **Never silently rewri
 
 ## Workflow
 
-- One phase (prompts/phaseNN.json) or one issue per session/PR. Read the phase's context documents fully before editing.
+- One issue per session/PR; read the relevant spec docs (docs/00–12) fully before editing. (All 12 implementation phases are complete.)
 - Conventional Commits; branch names per `project/branching-and-releases.md`.
-- Finish every session with the handoff report defined in `prompts/_global.json`.
+- Finish every session with a concise handoff report (what changed, what's left, how to verify).
 - Schema changes to the Knowledge Graph require, in the same PR: `graph/*.cypher` + docs/03 + diagram 04 updates.
 
-## Commands (after phases 2–4 exist)
+## Commands
 
 - `make demo` — full bootstrap (up + seed + index-docs)
 - `make seed` / `make index-docs`
