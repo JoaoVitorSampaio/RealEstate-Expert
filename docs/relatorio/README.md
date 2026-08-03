@@ -9,13 +9,14 @@ Artigo científico do projeto **RealEstate Expert** no modelo oficial da SBC
 |---|---|
 | `artigo.tex` | fonte LaTeX do artigo (5 seções + resumo/abstract) |
 | `referencias.bib` | bibliografia (BibTeX) |
-| `sbc-template.sty` | estilo oficial da SBC (não editar) |
-| `sbc.bst` | estilo de citação oficial da SBC (não editar) |
 | `artigo.pdf` | **saída compilada** (entrega) |
 
-> `sbc-template.sty` e `sbc.bst` vêm do pacote oficial
-> `modelosparapublicaodeartigos.zip` (sbc.org.br). São redistribuídos aqui só
-> para o projeto compilar de um clone limpo.
+> **Modelo da SBC não versionado.** Os arquivos `sbc-template.sty` e `sbc.bst`
+> pertencem ao pacote oficial da SBC e **não são redistribuídos** neste
+> repositório (estão no `.gitignore`). Para compilar, baixe
+> `modelosparapublicaodeartigos.zip` em
+> <https://www.sbc.org.br/documentos-da-sbc/> e copie `sbc-template.sty` e
+> `sbc.bst` para esta pasta (ou faça o upload deles junto no Overleaf).
 
 ## Como compilar
 
