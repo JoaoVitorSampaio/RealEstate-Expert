@@ -46,3 +46,10 @@ chroma/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# ── Analytical dataset outputs (data/analytics) — not versioned ──
+# features_matrix.csv is the imported analytical base (único exemplar; mantido local);
+# correlation_matrix.csv é saída regenerável do correlation_analysis.py.
+# Proveniência em data/analytics/README.md.
+data/analytics/features_matrix.csv
+data/analytics/correlation_matrix.csv
