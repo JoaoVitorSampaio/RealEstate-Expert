@@ -53,3 +53,10 @@ Thumbs.db
 # Proveniência em data/analytics/README.md.
 data/analytics/features_matrix.csv
 data/analytics/correlation_matrix.csv
+
+# ── Modelo oficial da SBC (docs/relatorio) — não versionado ──
+# sbc-template.sty e sbc.bst vêm do pacote oficial da SBC
+# (modelosparapublicaodeartigos.zip). Ficam locais para compilar o artigo,
+# mas não são redistribuídos no repositório. Ver docs/relatorio/README.md.
+docs/relatorio/sbc-template.sty
+docs/relatorio/sbc.bst
