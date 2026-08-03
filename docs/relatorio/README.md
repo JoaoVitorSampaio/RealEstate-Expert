@@ -6,7 +6,7 @@ Artigo científico do projeto **RealEstate Expert** no modelo oficial da SBC
 ## Arquivos
 
 | Arquivo | Papel |
-|---|---|
+| --- | --- |
 | `artigo.tex` | fonte LaTeX do artigo (5 seções + resumo/abstract) |
 | `referencias.bib` | bibliografia (BibTeX) |
 | `artigo.pdf` | **saída compilada** (entrega) |
@@ -21,12 +21,14 @@ Artigo científico do projeto **RealEstate Expert** no modelo oficial da SBC
 ## Como compilar
 
 ### Opção A — Overleaf (mais fácil, 1 clique)
+
 1. Novo projeto → *Upload Project* → envie os 4 arquivos-fonte
    (`artigo.tex`, `referencias.bib`, `sbc-template.sty`, `sbc.bst`).
 2. Em *Menu → Compiler*, deixe **pdfLaTeX** (padrão). Documento principal: `artigo.tex`.
 3. *Recompile*. O Overleaf roda LaTeX + BibTeX automaticamente.
 
 ### Opção B — LaTeX local (pdflatex)
+
 ```bash
 pdflatex artigo.tex
 bibtex   artigo
@@ -35,9 +37,11 @@ pdflatex artigo.tex   # resolve referências cruzadas e citações
 ```
 
 ### Opção C — Tectonic (binário único, sem instalar TeX Live)
+
 ```bash
 tectonic -X compile artigo.tex
 ```
+
 O `artigo.pdf` deste repositório foi gerado assim.
 
 ## Notas de tipografia
@@ -47,4 +51,4 @@ O `artigo.pdf` deste repositório foi gerado assim.
   `\ifxetex` carrega *Times New Roman* do sistema para manter a fonte exigida).
 - Antes de entregar, confira que o PDF tem **no máximo 6 páginas** (referências
   incluídas) e que autores/afiliação estão corretos no preâmbulo (`\author`,
-  `\address`) — adicione coautores ali se houver.
+  `\address`).
