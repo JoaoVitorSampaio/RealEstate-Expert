@@ -13,7 +13,7 @@
 
 ## 📌 Visão Geral
 
-O **RealEstate Expert** é um sistema especialista imobiliário projetado para responder perguntas complexas sobre compra, aluguel, investimento e regras imobiliárias na cidade de João Pessoa - PB. 
+O **RealEstate Expert** é um sistema especialista imobiliário projetado para responder perguntas complexas sobre compra, aluguel, investimento e regras imobiliárias na cidade de João Pessoa - PB.
 
 Diferente das abordagens convencionais de RAG baseadas apenas em busca vetorial por similaridade, o RealEstate Expert utiliza uma arquitetura **Graph-First (GraphRAG)**: a estrutura de relacionamentos entre imóveis, bairros, pontos de interesse (POIs de educação, saúde, praias, linhas de ônibus) e perfis de usuários é explicitamente modelada em um Grafo de Conhecimento hospedado no **Memgraph**.
 

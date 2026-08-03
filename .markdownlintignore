@@ -1,0 +1,12 @@
+# Pastas geradas / dependências — nunca lintar markdown aqui
+.venv/
+venv/
+node_modules/
+graphify-out/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Modelo oficial da SBC (não versionado)
+docs/relatorio/sbc-template.sty
+docs/relatorio/sbc.bst
