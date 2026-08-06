@@ -52,13 +52,12 @@
     overflow:hidden;
     display:none;
     flex-direction:column;
-    padding:8.2cqh 7.4cqw 7.4cqh;
+    padding:7.6cqh 7.4cqw;
   }
   .slide.active{display:flex; animation:in .34s cubic-bezier(.2,.7,.2,1) both;}
   @keyframes in{from{opacity:0; transform:translateY(10px) scale(.995);} to{opacity:1; transform:none;}}
   @media (prefers-reduced-motion: reduce){ .slide.active{animation:none;} }
 
-  /* top accent hairline */
   .slide::before{
     content:""; position:absolute; top:0; left:0; right:0; height:.9cqh;
     background:linear-gradient(90deg,var(--primary) 0%, var(--primary-2) 55%, var(--accent) 100%);
@@ -66,28 +65,34 @@
 
   /* ── Header ────────────────────────────────────────────────────── */
   .kicker{
-    margin:0 0 2.4cqh; padding:0;
+    margin:0; padding:0;
     font-size:1.5cqw; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
     color:var(--accent);
     display:flex; align-items:center; gap:.9cqw;
   }
   .kicker::before{content:""; width:2.6cqw; height:.28cqh; min-height:2px; background:var(--accent); border-radius:2px;}
   .title{
-    margin:0; font-size:4.5cqw; line-height:1.05; font-weight:750; letter-spacing:-.012em;
-    color:var(--primary); text-wrap:balance; max-width:52ch;
+    margin:2.4cqh 0 0; font-size:4.4cqw; line-height:1.06; font-weight:750; letter-spacing:-.012em;
+    color:var(--primary); text-wrap:balance; max-width:50ch;
   }
-  .lead{ margin:2.6cqh 0 0; font-size:2.15cqw; line-height:1.4; color:var(--muted); max-width:46ch; }
 
-  .body{ margin-top:4.4cqh; display:flex; flex-direction:column; gap:2.4cqh; flex:1 1 auto; min-height:0; }
+  /* body fills the space under the header and centres its content */
+  .body{
+    flex:1 1 auto; min-height:0;
+    display:flex; flex-direction:column; justify-content:center; gap:3.4cqh;
+    padding:2cqh 0;
+  }
+  .lead{ margin:0; font-size:2.25cqw; line-height:1.4; color:var(--ink); max-width:44ch; }
+  .lead b{color:var(--primary);}
 
   /* ── Bullets ───────────────────────────────────────────────────── */
-  .bullets{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2.2cqh;}
+  .bullets{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3.4cqh;}
   .bullets li{
-    position:relative; padding-left:3.6cqw;
-    font-size:2.05cqw; line-height:1.42; color:var(--ink); max-width:60ch;
+    position:relative; padding-left:3.8cqw;
+    font-size:2.15cqw; line-height:1.5; color:var(--ink); max-width:58ch;
   }
   .bullets li::before{
-    content:""; position:absolute; left:0; top:.62em;
+    content:""; position:absolute; left:0; top:.6em;
     width:1.5cqw; height:1.5cqw; border-radius:50%;
     background:var(--accent-tint); border:.28cqw solid var(--accent);
   }
@@ -95,62 +100,57 @@
 
   /* ── Cards grid ────────────────────────────────────────────────── */
   .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:2.2cqw;}
-  .cards.two{grid-template-columns:repeat(2,1fr);}
   .card{
     background:var(--panel); border:1px solid var(--line);
     border-left:.6cqw solid var(--primary);
-    border-radius:10px; padding:3cqh 2.2cqw;
-    display:flex; flex-direction:column; gap:1.2cqh;
+    border-radius:10px; padding:4cqh 2.3cqw;
+    display:flex; flex-direction:column; gap:1.6cqh;
   }
   .card.accent{border-left-color:var(--accent);}
-  .card h3{margin:0; font-size:1.95cqw; color:var(--primary); font-weight:700; letter-spacing:-.01em;}
-  .card p{margin:0; font-size:1.62cqw; line-height:1.4; color:var(--muted);}
+  .card h3{margin:0; font-size:2cqw; color:var(--primary); font-weight:700; letter-spacing:-.01em;}
+  .card p{margin:0; font-size:1.72cqw; line-height:1.48; color:var(--muted);}
   .card p b{color:var(--ink);}
 
   /* ── Chips ─────────────────────────────────────────────────────── */
-  .chips{display:flex; flex-wrap:wrap; gap:1.1cqw;}
+  .chips{display:flex; flex-wrap:wrap; gap:1.2cqw;}
   .chip{
-    font-size:1.55cqw; padding:.9cqh 1.5cqw; border-radius:999px;
+    font-size:1.62cqw; padding:1.1cqh 1.6cqw; border-radius:999px;
     background:var(--primary-tint); color:var(--primary); font-weight:600; white-space:nowrap;
   }
   .chip.q{background:#fff; border:1px solid var(--line); color:var(--ink); font-weight:500;}
   .chip.ghost{background:transparent; border:1px dashed var(--accent); color:var(--accent);}
 
-  /* ── Pipeline strip ────────────────────────────────────────────── */
+  /* ── Pipeline strip (slide 4) ──────────────────────────────────── */
   .flow{display:flex; align-items:stretch; flex-wrap:wrap; gap:1cqw;}
   .step{
     flex:1 1 auto; text-align:center; min-width:9cqw;
     background:var(--panel); border:1px solid var(--line); border-top:.5cqh solid var(--primary);
-    border-radius:8px; padding:2.1cqh 1cqw; font-size:1.5cqw; font-weight:600; color:var(--ink);
+    border-radius:8px; padding:2.3cqh 1cqw; font-size:1.55cqw; font-weight:600; color:var(--ink);
     display:flex; align-items:center; justify-content:center;
   }
   .step.soft{color:var(--muted); border-top-color:var(--primary-2); background:#fff;}
   .step.out{border-top-color:var(--accent); color:var(--primary); font-weight:700;}
   .arrow{align-self:center; color:var(--accent); font-size:1.9cqw; font-weight:700; line-height:1;}
 
-  /* diagram (slide 5) */
-  .diagram{display:flex; flex-direction:column; gap:2.6cqh;}
-  .branch{display:grid; grid-template-columns:1fr 1fr; gap:2.2cqw;}
-  .node{
-    background:#fff; border:1px solid var(--line); border-left:.55cqw solid var(--primary-2);
-    border-radius:10px; padding:2.4cqh 1.9cqw;
-  }
-  .node .n-t{font-size:1.75cqw; font-weight:700; color:var(--primary);}
-  .node .n-s{font-size:1.45cqw; color:var(--muted); margin-top:.7cqh;}
+  /* ── Figure (slide 5, from the article) ────────────────────────── */
+  .figwrap{display:flex; justify-content:center;}
+  .fig{width:100%; max-width:92cqw; height:auto; max-height:54cqh; display:block;}
+  .fig text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:600;}
+  .figcap{margin:1.6cqh 0 0; text-align:center; font-size:1.4cqw; color:var(--muted);}
 
-  /* two-column compare (results) */
-  .split{display:grid; grid-template-columns:1fr 1fr; gap:2.6cqw; flex:1;}
-  .split h3{margin:0 0 1.8cqh; font-size:1.9cqw; display:flex; align-items:center; gap:1cqw; letter-spacing:-.01em;}
-  .split .good{color:var(--primary);}
-  .split .lim{color:var(--accent);}
-  .split ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1.6cqh;}
-  .split li{font-size:1.62cqw; line-height:1.38; color:var(--ink); padding-left:2.4cqw; position:relative;}
-  .split li::before{content:""; position:absolute; left:0; top:.6em; width:1.1cqw; height:1.1cqw; border-radius:2px; background:var(--primary);}
+  /* two-column compare (slide 10) */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:3cqw;}
+  .split h3{margin:0 0 2.4cqh; font-size:2cqw; letter-spacing:-.01em;}
+  .split .good h3{color:var(--primary);}
+  .split .lim h3{color:var(--accent);}
+  .split ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2.2cqh;}
+  .split li{font-size:1.72cqw; line-height:1.42; color:var(--ink); padding-left:2.6cqw; position:relative;}
+  .split li::before{content:""; position:absolute; left:0; top:.55em; width:1.1cqw; height:1.1cqw; border-radius:2px; background:var(--primary);}
   .split .lim li::before{background:var(--accent);}
 
   .note{
-    margin-top:auto; font-size:1.5cqw; color:var(--muted);
-    border-top:1px solid var(--line); padding-top:2cqh; max-width:78ch;
+    font-size:1.55cqw; color:var(--muted);
+    border-top:1px solid var(--line); padding-top:2.4cqh; max-width:80ch;
   }
   .note b{color:var(--primary);}
 
@@ -165,17 +165,15 @@
   .pageno{font-variant-numeric:tabular-nums; letter-spacing:.06em;}
 
   /* ── Cover & closing ───────────────────────────────────────────── */
-  .slide--cover{justify-content:center; padding-top:8cqh;}
-  .slide--cover .title{font-size:8.4cqw; color:var(--primary); letter-spacing:-.02em;}
-  .slide--cover .sub{font-size:2.5cqw; color:var(--ink); margin:2.6cqh 0 0; max-width:40ch; line-height:1.35;}
-  .authors{margin-top:6cqh; display:flex; flex-wrap:wrap; gap:1cqw 2.4cqw; font-size:1.75cqw; color:var(--ink);}
+  .slide--cover .body, .slide--closing .body{justify-content:center; gap:0;}
+  .slide--cover .title{font-size:8.2cqw; color:var(--primary); letter-spacing:-.02em; margin:0;}
+  .slide--cover .sub{font-size:2.5cqw; color:var(--ink); margin:2.8cqh 0 0; max-width:40ch; line-height:1.35;}
+  .authors{margin-top:6cqh; display:flex; flex-wrap:wrap; gap:1.4cqh 2.6cqw; font-size:1.8cqw; color:var(--ink);}
   .authors span{display:flex; align-items:center; gap:1cqw;}
   .authors span::before{content:""; width:1.1cqw; height:1.1cqw; border-radius:50%; background:var(--accent);}
-  .meta{margin-top:2.4cqh; font-size:1.55cqw; color:var(--muted); letter-spacing:.02em;}
-
-  .slide--closing{align-items:flex-start; justify-content:center;}
-  .slide--closing .title{font-size:7cqw;}
-  .repo{margin-top:3cqh; font-size:1.9cqw;}
+  .meta{margin-top:2.8cqh; font-size:1.55cqw; color:var(--muted); letter-spacing:.02em;}
+  .slide--closing .title{font-size:7cqw; margin:0;}
+  .repo{margin-top:3.2cqh; font-size:1.95cqw;}
   .repo .mono{color:var(--primary); font-weight:600;}
 
   /* ── Controls ──────────────────────────────────────────────────── */
@@ -195,18 +193,16 @@
   .controls button:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
   .counter{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; min-width:54px; text-align:center; letter-spacing:.05em;}
   .progress{position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--primary),var(--accent)); width:0; z-index:11; transition:width .3s;}
-
   .hint{position:fixed; bottom:2.4vmin; right:2.4vmin; font-size:11px; color:var(--muted); z-index:10; letter-spacing:.03em;}
 
-  /* ── Print → PDF (one slide per landscape page) ────────────────── */
+  /* ── Print → PDF ───────────────────────────────────────────────── */
   @media print{
     @page{ size:1220px 686px; margin:0; }
     html,body{overflow:visible; background:#fff;}
     .stage{display:block; height:auto; padding:0;}
     .slide{
       display:flex !important; width:1220px; height:686px; aspect-ratio:auto;
-      border-radius:0; box-shadow:none; page-break-after:always; break-after:page;
-      animation:none;
+      border-radius:0; box-shadow:none; page-break-after:always; break-after:page; animation:none;
     }
     .controls,.hint,.progress{display:none !important;}
   }
@@ -218,28 +214,30 @@
 
   <!-- 1 · Capa -->
   <section class="slide slide--cover">
-    <p class="kicker">UFPB · Centro de Informática · Sistemas Baseados em Conhecimento</p>
-    <h1 class="title">RealEstate Expert</h1>
-    <p class="sub">Sistema especialista imobiliário fundamentado em <b>Grafo de Conhecimento</b>, <b>GraphRAG</b> e <b>LLM</b>.</p>
-    <div class="authors">
-      <span>Allan Gabriel da Cunha Vasconcelos</span>
-      <span>João Vitor Sampaio Costa</span>
-      <span>Luiz Filipe Santos de Souza</span>
-      <span>Vinicius Victor Lopes de Almeida</span>
+    <div class="body">
+      <p class="kicker">UFPB · Centro de Informática · Sistemas Baseados em Conhecimento</p>
+      <h1 class="title">RealEstate Expert</h1>
+      <p class="sub">Um sistema especialista imobiliário construído sobre um Grafo de Conhecimento, com GraphRAG e LLM.</p>
+      <div class="authors">
+        <span>Allan Gabriel da Cunha Vasconcelos</span>
+        <span>João Vitor Sampaio Costa</span>
+        <span>Luiz Filipe Santos de Souza</span>
+        <span>Vinicius Victor Lopes de Almeida</span>
+      </div>
+      <p class="meta">João Pessoa, PB · Trilha B, grafo de propriedades · Defesa 07/08/2026</p>
     </div>
-    <p class="meta">João Pessoa–PB · Trilha B — Grafo de Propriedades · Defesa 07/08/2026</p>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
 
   <!-- 2 · Domínio -->
   <section class="slide">
     <p class="kicker">Domínio escolhido</p>
-    <h1 class="title">Mercado imobiliário residencial de João Pessoa–PB</h1>
+    <h1 class="title">Mercado imobiliário residencial de João Pessoa</h1>
     <div class="body">
       <ul class="bullets">
-        <li>Escolher um imóvel é uma <b>decisão multifatorial</b>: orçamento, localização, segurança, financiamento, pets, amenidades.</li>
-        <li>É um domínio <b>rico em relações</b> — o encaixe natural para um grafo: proximidade, condomínio, construtora, perfis de cliente.</li>
-        <li>Contextualizado em <b>bairros reais</b>: Cabo Branco, Manaíra, Bancários, Tambaú, Bessa, Altiplano.</li>
+        <li>Escolher um imóvel envolve muitos fatores ao mesmo tempo: orçamento, localização, segurança, financiamento, pets e amenidades.</li>
+        <li>É um domínio cheio de relações, o encaixe natural para um grafo: proximidade, condomínio, construtora e perfil do cliente.</li>
+        <li>Trabalhamos com bairros reais da cidade, como Cabo Branco, Manaíra, Bancários, Tambaú, Bessa e Altiplano.</li>
       </ul>
       <div class="chips">
         <span class="chip">proximidade de POIs</span>
@@ -255,20 +253,20 @@
   <!-- 3 · Motivação -->
   <section class="slide">
     <p class="kicker">Motivação</p>
-    <h1 class="title">Um corretor raciocina sobre relações — um LLM sozinho, não</h1>
+    <h1 class="title">O que um LLM sozinho não resolve</h1>
     <div class="body">
       <div class="cards">
         <div class="card accent">
-          <h3>LLM puro alucina</h3>
-          <p>Responde a partir da memória e <b>inventa imóveis e preços</b> com fluência convincente.</p>
+          <h3>Ele alucina</h3>
+          <p>Responde pela própria memória e <b>inventa imóveis e preços</b> que parecem verdadeiros.</p>
         </div>
         <div class="card">
-          <h3>Filtro de tabela não basta</h3>
-          <p>“Perto da UFPB, no orçamento, que aceite o MCMV” exige <b>raciocínio multi-hop</b>, não busca por palavra-chave.</p>
+          <h3>Um filtro não basta</h3>
+          <p>“Perto da UFPB, no orçamento e que aceite o MCMV” pede <b>raciocínio sobre várias relações</b>, não uma busca simples.</p>
         </div>
         <div class="card">
-          <h3>Confiança exige explicação</h3>
-          <p>O usuário precisa saber <b>por quê</b> aquela resposta — com um nível de confiança, não uma caixa-preta.</p>
+          <h3>Confiança pede explicação</h3>
+          <p>O usuário quer saber <b>por que</b> aquela recomendação, com um nível de confiança claro.</p>
         </div>
       </div>
     </div>
@@ -278,9 +276,9 @@
   <!-- 4 · Ideia geral -->
   <section class="slide">
     <p class="kicker">Ideia geral da solução</p>
-    <h1 class="title">Graph-first: toda resposta é ancorada no grafo</h1>
+    <h1 class="title">Graph-first: toda resposta nasce do grafo</h1>
     <div class="body">
-      <p class="lead" style="margin-top:0"><b>O LLM é a interface e o motor de síntese — nunca a fonte da verdade.</b></p>
+      <p class="lead">O LLM é a interface e escreve a resposta, mas <b>quem manda é o grafo</b>. Ele nunca é a fonte da verdade.</p>
       <div class="flow">
         <div class="step">Pergunta</div><div class="arrow">→</div>
         <div class="step">Intenção</div><div class="arrow">→</div>
@@ -291,36 +289,73 @@
         <div class="step">LLM</div><div class="arrow">→</div>
         <div class="step out">Resposta fundamentada</div>
       </div>
-      <p class="note">Cada resposta <b>cita as entidades e relações</b> que a sustentam e informa um nível de confiança — o pipeline é fixo e auditável.</p>
+      <p class="note">Cada resposta aponta as entidades e relações que a sustentam e traz um nível de confiança. Como o caminho é sempre o mesmo, dá para auditar.</p>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
 
-  <!-- 5 · Como funciona -->
+  <!-- 5 · Como funciona (figura do artigo) -->
   <section class="slide">
     <p class="kicker">Arquitetura do pipeline</p>
     <h1 class="title">Recuperação primeiro, geração depois</h1>
     <div class="body">
-      <div class="diagram">
-        <div class="flow">
-          <div class="step">Streamlit</div><div class="arrow">→</div>
-          <div class="step">FastAPI</div><div class="arrow">→</div>
-          <div class="step">Analisador de intenção</div><div class="arrow">→</div>
-          <div class="step">Construtor de contexto</div><div class="arrow">→</div>
-          <div class="step out">LLM + Validador</div>
-        </div>
-        <div class="branch">
-          <div class="node">
-            <div class="n-t">GraphRAG</div>
-            <div class="n-s">Travessia no grafo · Memgraph / Cypher · vizinhanças e caminhos</div>
-          </div>
-          <div class="node">
-            <div class="n-t">RAG documental</div>
-            <div class="n-s">Busca vetorial · Chroma · regras do MCMV, Lei do Inquilinato, Plano Diretor</div>
-          </div>
-        </div>
+      <div class="figwrap">
+        <svg class="fig" viewBox="0 0 1130 330" role="img" aria-label="Pipeline graph-first: da interface até a resposta, passando por GraphRAG e RAG documental">
+          <defs>
+            <marker id="ah" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#C56A34"></path>
+            </marker>
+          </defs>
+
+          <!-- arrows (drawn first, boxes cover the ends) -->
+          <g fill="none" stroke="#C56A34" stroke-width="2" marker-end="url(#ah)">
+            <path d="M124,168 L146,168"></path>
+            <path d="M260,168 L282,168"></path>
+            <path d="M426,150 L450,92"></path>
+            <path d="M426,186 L450,232"></path>
+            <path d="M602,70 L638,70"></path>
+            <path d="M602,250 L638,250"></path>
+            <path d="M602,86 L810,152"></path>
+            <path d="M602,234 L810,184"></path>
+            <path d="M962,168 L986,168"></path>
+          </g>
+          <!-- feedback arrow -->
+          <path d="M1052,196 C1052,300 1010,314 950,314 L160,314 C92,314 69,300 69,196"
+                fill="none" stroke="#C56A34" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#ah)"></path>
+          <text x="565" y="306" text-anchor="middle" font-size="15" fill="#5D6E78">resposta fundamentada</text>
+
+          <!-- databases -->
+          <g>
+            <rect x="642" y="49" width="96" height="42" rx="5" fill="#EFF3F5" stroke="#5B7A8C" stroke-width="2"></rect>
+            <ellipse cx="690" cy="49" rx="48" ry="7.5" fill="#F7FAFB" stroke="#5B7A8C" stroke-width="2"></ellipse>
+            <text x="690" y="75" text-anchor="middle" font-size="15" fill="#324A54">Memgraph</text>
+            <rect x="642" y="229" width="96" height="42" rx="5" fill="#EFF3F5" stroke="#5B7A8C" stroke-width="2"></rect>
+            <ellipse cx="690" cy="229" rx="48" ry="7.5" fill="#F7FAFB" stroke="#5B7A8C" stroke-width="2"></ellipse>
+            <text x="690" y="255" text-anchor="middle" font-size="15" fill="#324A54">ChromaDB</text>
+          </g>
+
+          <!-- boxes -->
+          <g fill="#FFFFFF" stroke="#1F5673" stroke-width="2">
+            <rect x="14" y="140" width="110" height="56" rx="9"></rect>
+            <rect x="150" y="140" width="110" height="56" rx="9"></rect>
+            <rect x="286" y="140" width="140" height="56" rx="9"></rect>
+            <rect x="452" y="44" width="150" height="52" rx="9"></rect>
+            <rect x="452" y="224" width="150" height="52" rx="9"></rect>
+            <rect x="812" y="140" width="150" height="56" rx="9"></rect>
+            <rect x="986" y="140" width="130" height="56" rx="9" stroke="#C56A34"></rect>
+          </g>
+          <g text-anchor="middle" font-size="15" fill="#1F5673">
+            <text x="69" y="164"><tspan x="69">UI</tspan><tspan x="69" dy="18">Streamlit</tspan></text>
+            <text x="205" y="164"><tspan x="205">API</tspan><tspan x="205" dy="18">FastAPI</tspan></text>
+            <text x="356" y="164"><tspan x="356">Analisador</tspan><tspan x="356" dy="18">de intenção</tspan></text>
+            <text x="527" y="64"><tspan x="527">GraphRAG</tspan><tspan x="527" dy="18">(Cypher)</tspan></text>
+            <text x="527" y="244"><tspan x="527">RAG</tspan><tspan x="527" dy="18">documental</tspan></text>
+            <text x="887" y="164"><tspan x="887">Construtor</tspan><tspan x="887" dy="18">de contexto</tspan></text>
+            <text x="1051" y="164" fill="#C56A34"><tspan x="1051">LLM +</tspan><tspan x="1051" dy="18">Validador</tspan></text>
+          </g>
+        </svg>
       </div>
-      <p class="note">Orquestrado com <b>LangGraph</b>. Em conflito, <b>o grafo tem precedência</b> sobre os documentos.</p>
+      <p class="note">A recuperação se separa da geração. Orquestramos tudo com <b>LangGraph</b> e, quando grafo e documento se contradizem, o grafo vence.</p>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
@@ -328,7 +363,7 @@
   <!-- 6 · Modelagem -->
   <section class="slide">
     <p class="kicker">Modelagem do conhecimento · Trilha B</p>
-    <h1 class="title">Grafo de propriedades em Memgraph</h1>
+    <h1 class="title">Grafo de propriedades no Memgraph</h1>
     <div class="body">
       <div class="chips">
         <span class="chip">Property</span><span class="chip">Neighborhood</span><span class="chip">Amenity</span>
@@ -336,11 +371,11 @@
         <span class="chip">FinancingProgram · Bank</span><span class="chip">UserProfile</span>
       </div>
       <div class="cards">
-        <div class="card"><h3>Amenidades como nós</h3><p>Herança por travessia: <span class="mono">imóvel → condomínio → amenidade</span>, sem duplicar dados.</p></div>
-        <div class="card"><h3>Proximidade curada</h3><p>A aresta <span class="mono">NEAR</span> só é afirmada quando a distância é <b>≤ 1500 m</b>.</p></div>
-        <div class="card"><h3>Cliente no grafo</h3><p>Personas e preferências (<span class="mono">WORKS_IN</span>) são <b>nós de primeira classe</b>.</p></div>
+        <div class="card"><h3>Amenidades viram nós</h3><p>O imóvel herda as amenidades do condomínio percorrendo o grafo (<span class="mono">imóvel → condomínio → amenidade</span>), sem copiar dado.</p></div>
+        <div class="card"><h3>Proximidade curada</h3><p>A relação <span class="mono">NEAR</span> só existe quando a distância é de até <b>1500 m</b>.</p></div>
+        <div class="card"><h3>Cliente dentro do grafo</h3><p>Personas e preferências (<span class="mono">WORKS_IN</span>) são nós, não parâmetros soltos.</p></div>
       </div>
-      <p class="note"><b>Fontes:</b> curadoria própria + POIs + regras de financiamento (<span class="mono">data/SOURCES.md</span>). Carga <b>reprodutível</b>: <span class="mono">make seed</span>.</p>
+      <p class="note"><b>Fontes:</b> curadoria própria, POIs e regras de financiamento, registradas em <span class="mono">data/SOURCES.md</span>. A carga é reprodutível com <span class="mono">make seed</span>.</p>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
@@ -348,11 +383,11 @@
   <!-- 7 · Arquitetura & stack -->
   <section class="slide">
     <p class="kicker">Arquitetura &amp; tecnologias</p>
-    <h1 class="title">Clean Architecture: bancos e LLM são detalhes plugáveis</h1>
+    <h1 class="title">Bancos e LLM são peças que dá para trocar</h1>
     <div class="body">
       <ul class="bullets">
-        <li>O núcleo depende de <b>portas</b> — <span class="mono">GraphRepository · DocumentRetriever · LLMClient · EvidenceSource</span> — nunca de tecnologias concretas.</li>
-        <li>Drivers isolados em adaptadores; a UI conversa <b>só por HTTP</b>.</li>
+        <li>O núcleo depende de <b>portas</b> (<span class="mono">GraphRepository, DocumentRetriever, LLMClient, EvidenceSource</span>), nunca de uma tecnologia específica.</li>
+        <li>Cada driver fica isolado no seu adaptador, e a interface conversa <b>só por HTTP</b>.</li>
       </ul>
       <div class="chips">
         <span class="chip">KG · Memgraph + Cypher</span>
@@ -362,7 +397,7 @@
         <span class="chip">UI · Streamlit</span>
         <span class="chip">LLM · OpenAI / Gemini / Anthropic / Ollama</span>
       </div>
-      <p class="note"><b>EvidenceSource</b> é a costura preparada para um futuro serviço de ML de preços — sem refatorar o núcleo.</p>
+      <p class="note">A porta <b>EvidenceSource</b> já deixa o caminho pronto para plugar, no futuro, um modelo de ML de preços sem mexer no núcleo.</p>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
@@ -370,13 +405,13 @@
   <!-- 8 · Anti-alucinação -->
   <section class="slide">
     <p class="kicker">Fundamentação</p>
-    <h1 class="title">Como garantimos que o sistema não inventa</h1>
+    <h1 class="title">Como o sistema evita inventar</h1>
     <div class="body">
       <ul class="bullets">
-        <li><b>Cypher template-first e parametrizado</b> — o texto do usuário nunca entra na consulta.</li>
-        <li><b>Validador read-only</b> — apenas <span class="mono">MATCH / WHERE / RETURN / …</span>, sempre com <span class="mono">LIMIT</span>.</li>
-        <li>Toda resposta <b>cita evidências</b> (<span class="mono">E# / R# / D#</span>) e um nível de confiança — <b>Alto / Médio / Baixo</b>.</li>
-        <li>Sem evidência recuperada → <b>recusa honesta</b>, em vez de alucinar.</li>
+        <li>O <b>Cypher vem de templates com parâmetros</b>. O texto do usuário nunca entra na consulta.</li>
+        <li>Um <b>validador aceita só leitura</b> (<span class="mono">MATCH, WHERE, RETURN</span>) e sempre aplica um <span class="mono">LIMIT</span>.</li>
+        <li>Toda resposta <b>cita as evidências</b> (<span class="mono">E#, R#, D#</span>) e o nível de confiança: Alto, Médio ou Baixo.</li>
+        <li>Quando não há evidência, o sistema <b>assume que não sabe</b> em vez de inventar.</li>
       </ul>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
@@ -385,15 +420,15 @@
   <!-- 9 · Demonstração -->
   <section class="slide">
     <p class="kicker">Demonstração ao vivo</p>
-    <h1 class="title">Pergunta em português → resposta fundamentada</h1>
+    <h1 class="title">As perguntas que vamos fazer na hora</h1>
     <div class="body">
       <div class="chips">
         <span class="chip q">“Apartamentos perto da UFPB até R$ 300 mil”</span>
         <span class="chip q">“Imóvel para família com filhos perto de escola boa”</span>
         <span class="chip q">“Esse imóvel aceita financiamento pelo MCMV?”</span>
-        <span class="chip ghost">“Imóveis em Campina Grande?” → fora do escopo, recusa</span>
+        <span class="chip ghost">“Imóveis em Campina Grande?” (fora do escopo, o sistema recusa)</span>
       </div>
-      <p class="lead" style="margin-top:1cqh">A interface mostra, para cada resposta:</p>
+      <p class="lead">Para cada resposta, a interface mostra:</p>
       <div class="chips">
         <span class="chip">entidades utilizadas</span>
         <span class="chip">relacionamentos</span>
@@ -408,24 +443,24 @@
   <!-- 10 · Resultados & limitações -->
   <section class="slide">
     <p class="kicker">Resultados &amp; limitações</p>
-    <h1 class="title">Respostas auditáveis — e onde ainda há limites</h1>
+    <h1 class="title">O que já funciona e o que ainda falta</h1>
     <div class="body">
       <div class="split">
         <div class="good">
-          <h3 class="good">Resultados</h3>
+          <h3>Resultados</h3>
           <ul>
-            <li>Rankings coerentes e <b>rastreáveis</b> até nós e arestas.</li>
-            <li>Comportamento <b>anti-alucinação</b> confirmado no caso adversarial.</li>
-            <li>Cada afirmação é conferível contra a evidência exibida.</li>
+            <li>Rankings coerentes e rastreáveis até os nós e arestas.</li>
+            <li>No caso fora de escopo, o sistema recusa em vez de alucinar.</li>
+            <li>Cada afirmação pode ser conferida contra a evidência exibida.</li>
           </ul>
         </div>
         <div class="lim">
-          <h3 class="lim">Limitações</h3>
+          <h3>Limitações</h3>
           <ul>
-            <li>Cobertura restrita a João Pessoa e a um <i>seed</i> curado.</li>
-            <li>A qualidade da síntese depende do LLM configurado.</li>
-            <li>Cypher <b>template-first</b>: robusto, porém menos flexível.</li>
-            <li>Avaliação qualitativa, sem métricas quantitativas.</li>
+            <li>Cobertura só de João Pessoa, sobre uma base curada.</li>
+            <li>A qualidade do texto depende do LLM escolhido.</li>
+            <li>Cypher por template: seguro, porém menos flexível.</li>
+            <li>Avaliação ainda qualitativa, sem métricas.</li>
           </ul>
         </div>
       </div>
@@ -436,25 +471,27 @@
   <!-- 11 · Conclusão -->
   <section class="slide">
     <p class="kicker">Conclusão &amp; trabalhos futuros</p>
-    <h1 class="title">O que aprendemos e para onde vai</h1>
+    <h1 class="title">O que aprendemos e o que vem depois</h1>
     <div class="body">
       <div class="cards">
-        <div class="card"><h3>Modelar relações</h3><p>Amenidades e clientes como nós habilitam o <b>raciocínio multi-hop</b> que um filtro não expressa.</p></div>
-        <div class="card"><h3>Separar as fases</h3><p>Recuperação distinta da geração + contrato de citação = <b>LLM auditável</b>.</p></div>
-        <div class="card"><h3>Inverter dependências</h3><p>A DIP mantém LLM e bancos como <b>detalhes substituíveis</b>.</p></div>
+        <div class="card"><h3>Modelar relações</h3><p>Tratar amenidades e clientes como nós abre o raciocínio em vários passos, que um filtro não faz.</p></div>
+        <div class="card"><h3>Separar as fases</h3><p>Recuperar antes de gerar, com citação obrigatória, deixa o LLM auditável.</p></div>
+        <div class="card"><h3>Inverter dependências</h3><p>Como o núcleo não conhece a tecnologia, tudo vira detalhe substituível.</p></div>
       </div>
-      <p class="note"><b>Futuro:</b> integrar o ML de preços via <span class="mono">EvidenceSource</span> · ampliar a cobertura geográfica · introduzir métricas quantitativas de recuperação e fidelidade.</p>
+      <p class="note"><b>A seguir:</b> plugar o ML de preços pela porta <span class="mono">EvidenceSource</span>, ampliar a cobertura para outras cidades e medir a recuperação com números.</p>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
 
   <!-- 12 · Encerramento -->
   <section class="slide slide--closing">
-    <p class="kicker">RealEstate Expert · UFPB 2026</p>
-    <h1 class="title">Obrigado! Perguntas?</h1>
-    <p class="repo">Repositório: <span class="mono">github.com/JoaoVitorSampaio/RealEstate-Expert</span></p>
-    <div class="authors" style="margin-top:4cqh">
-      <span>Allan Gabriel</span><span>João Vitor</span><span>Luiz Filipe</span><span>Vinicius Victor</span>
+    <div class="body">
+      <p class="kicker">RealEstate Expert · UFPB 2026</p>
+      <h1 class="title">Obrigado! Perguntas?</h1>
+      <p class="repo">Repositório: <span class="mono">github.com/JoaoVitorSampaio/RealEstate-Expert</span></p>
+      <div class="authors">
+        <span>Allan Gabriel</span><span>João Vitor</span><span>Luiz Filipe</span><span>Vinicius Victor</span>
+      </div>
     </div>
     <footer class="foot"><span class="brand" data-brand></span><span class="pageno"></span></footer>
   </section>
@@ -470,12 +507,12 @@
 
 <template id="brandmark">
   <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-    <line x1="8" y1="30" x2="20" y2="10" stroke="#C7CFD5" stroke-width="2"/>
-    <line x1="20" y1="10" x2="32" y2="26" stroke="#C7CFD5" stroke-width="2"/>
-    <line x1="8" y1="30" x2="32" y2="26" stroke="#C7CFD5" stroke-width="2"/>
-    <circle cx="8" cy="30" r="4" fill="#1F5673"/>
-    <circle cx="20" cy="10" r="4.5" fill="#C56A34"/>
-    <circle cx="32" cy="26" r="4" fill="#1F5673"/>
+    <line x1="8" y1="30" x2="20" y2="10" stroke="#C7CFD5" stroke-width="2"></line>
+    <line x1="20" y1="10" x2="32" y2="26" stroke="#C7CFD5" stroke-width="2"></line>
+    <line x1="8" y1="30" x2="32" y2="26" stroke="#C7CFD5" stroke-width="2"></line>
+    <circle cx="8" cy="30" r="4" fill="#1F5673"></circle>
+    <circle cx="20" cy="10" r="4.5" fill="#C56A34"></circle>
+    <circle cx="32" cy="26" r="4" fill="#1F5673"></circle>
   </svg>
   <span>RealEstate Expert</span>
 </template>
@@ -489,7 +526,6 @@
     var progress = document.getElementById('progress');
     var tpl = document.getElementById('brandmark');
 
-    // fill footers (brand mark + page numbers)
     slides.forEach(function(s, idx){
       var b = s.querySelector('[data-brand]');
       if (b) b.appendChild(tpl.content.cloneNode(true));

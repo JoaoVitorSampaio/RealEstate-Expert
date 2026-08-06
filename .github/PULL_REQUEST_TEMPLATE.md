@@ -21,7 +21,7 @@ Phase: <!-- e.g. phase-07 -->
 - [ ] No dependency added outside Doc 00 §5 without a proposed ADR
 - [ ] Schema change (if any) updates `graph/*.cypher` + Doc 03 + diagram 04 in the same PR
 - [ ] ADR added/updated if an architectural decision was made
-- [ ] Handoff report (per `prompts/_global.json`) included below
+- [ ] Handoff report (what changed · what's left · how to verify) included below
 
 ## How to verify
 

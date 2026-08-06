@@ -58,6 +58,6 @@ A future ML price-estimation service integrates as a third `EvidenceSource` (`Pr
 ## Where to go next
 
 - Building something? → [`docs/handbook/`](docs/handbook/) (engineering standards, coding rules, graph/GraphRAG/prompt guides).
-- Planning/tracking? → [`project/`](project/) (milestones, epics, issues, backlog, sprints).
+- Planning/tracking? → GitHub issues and milestones; branching/release rules in [`project/branching-and-releases.md`](project/branching-and-releases.md).
 - Requirements? → [`docs/requirements/`](docs/requirements/).
-- Implementing a phase? → the matching [`prompts/phaseNN.json`](prompts/) + its GitHub issue.
+- Lost in the docs? → [`docs/README.md`](docs/README.md) is the full index.
