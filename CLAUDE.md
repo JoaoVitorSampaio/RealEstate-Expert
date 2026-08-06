@@ -15,11 +15,13 @@ The LLM never answers from its own knowledge. Never implement `Question → LLM 
 ## Source of truth (in order of precedence)
 
 1. `docs/00` … `docs/12` — master specification (lowest number wins on conflict)
-2. `docs/13-diagrams.md` + `docs/diagrams/`
+2. `docs/13-diagrams.md` — diagrams, Mermaid inline (there is no `docs/diagrams/` directory; it was never created)
 3. `docs/adr/` — accepted ADRs (001–006 reserved: Trilha B, amenities-as-nodes, template-first Cypher, KG-over-documents on conflict, EvidenceSource seam, embedded Chroma)
-4. `docs/handbook/`, `docs/requirements/`, `project/` — bootstrap artifacts
+4. `docs/handbook/`, `docs/requirements/` — bootstrap artifacts
 
-> The per-phase scope specs (`prompts/phase01–12.json`, `_global.json`) were removed after all 12 implementation phases shipped; work is now issue-driven.
+> **Retired artifacts** (all in the git history, none on disk): the per-phase scope specs (`prompts/phase01–12.json`, `_global.json`) and the bootstrap planning set (`project/backlog|epics|issues|milestones|sprints.md`) were removed after all 12 implementation phases shipped. Work is now issue-driven. Docs 00–12 and `docs/requirements/` still cite `prompts/phaseNN.json` — read those as historical record, not as files to open. Only `project/branching-and-releases.md` remains live.
+
+`docs/README.md` is the index of the whole documentation tree — start there when unsure where something lives.
 
 Disagree with a spec? Write a `proposed` ADR and flag it. **Never silently rewrite approved documents.**
 

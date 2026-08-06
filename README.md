@@ -193,7 +193,14 @@ projeto-final/
 │   ├── documents/       # Documentos Markdown com regras regulatórias
 │   └── SOURCES.md       # Proveniência dos dados
 ├── docker/              # Dockerfiles para API e UI
-├── docs/                # Documentação técnica detalhada (00 a 12) e roteiro de demo
+├── docs/                # Toda a documentação — ver docs/README.md (índice)
+│   ├── 00..13-*.md      # Especificação mestre do sistema
+│   ├── adr/             # Decisões de arquitetura (ADR-001..009)
+│   ├── architecture/    # Visões C4 e avaliação de padrões
+│   ├── handbook/        # Guias de engenharia (código, testes, grafo, prompts)
+│   ├── requirements/    # Requisitos, casos de uso, rastreabilidade
+│   ├── relatorio/       # Artigo final no template SBC (PDF)
+│   └── apresentacao/    # Slides da defesa + roteiro de falas
 ├── graph/               # Scripts Cypher de schema, restrições e carga
 ├── tests/
 │   ├── architecture/    # Testes de fronteira e importações
@@ -204,6 +211,23 @@ projeto-final/
 ├── Makefile             # Automação de comandos do projeto
 └── pyproject.toml       # Gerenciamento de dependências Poetry
 ```
+
+---
+
+## 📚 Documentação
+
+**[`docs/README.md`](docs/README.md) é o índice completo** — comece por ele.
+Atalhos para os pontos de entrada mais usados:
+
+| Quero… | Ir para |
+|---|---|
+| entender a arquitetura em 2 páginas | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| a especificação do sistema | [`docs/00`–`docs/13`](docs/README.md#especificação-mestre-0013) |
+| saber por que algo foi decidido assim | [`docs/adr/`](docs/adr/) |
+| escrever código no padrão do projeto | [`docs/handbook/`](docs/handbook/) |
+| contribuir (branches, commits, PR) | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| apresentar/demonstrar o sistema | [`docs/demo-roteiro.md`](docs/demo-roteiro.md) · [`docs/apresentacao/`](docs/apresentacao/) |
+| o artigo acadêmico final | [`docs/relatorio/`](docs/relatorio/) |
 
 ---
 

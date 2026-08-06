@@ -42,7 +42,7 @@
 | `status:needs-review` | `#FBCA04` | Awaiting human/PR review |
 | `status:good-first-issue` | `#7057FF` | Good entry point for a new contributor |
 
-## phase — implementation phase (1:1 with `prompts/phaseNN.json` and milestones M1–M12)
+## phase — implementation phase (1:1 with milestones M1–M12)
 
 `phase:phase-01` … `phase:phase-12`, all `#C2E0C6`. Each maps to the milestone of the same number.
 

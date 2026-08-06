@@ -1,6 +1,6 @@
 # Document 13 — Diagramas (UML / Mermaid)
 
-> Diagramas oficiais do kit, em Mermaid (renderizam nativamente no GitHub). Fontes individuais em `docs/diagrams/*.mermaid` — use-as no relatório acadêmico exportando via [mermaid.live](https://mermaid.live) para SVG/PNG.
+> Diagramas oficiais do kit, em Mermaid (renderizam nativamente no GitHub). As fontes são os próprios blocos ```mermaid deste documento — para o relatório acadêmico, cole o bloco desejado em [mermaid.live](https://mermaid.live) e exporte SVG/PNG.
 
 | # | Diagrama | Tipo UML equivalente | Fonte |
 |---|---|---|---|
