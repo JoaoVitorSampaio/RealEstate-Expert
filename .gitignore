@@ -53,6 +53,8 @@ Thumbs.db
 # Proveniência em data/analytics/README.md.
 data/analytics/features_matrix.csv
 data/analytics/correlation_matrix.csv
+# dataset.py: prep de ML do outro projeto (importa imoveis_jp.config); referência local.
+data/analytics/dataset.py
 
 # ── Modelo oficial da SBC (docs/relatorio) — não versionado ──
 # sbc-template.sty e sbc.bst vêm do pacote oficial da SBC
