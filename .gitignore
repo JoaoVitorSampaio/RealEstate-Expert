@@ -53,6 +53,8 @@ Thumbs.db
 # Proveniência em data/analytics/README.md.
 data/analytics/features_matrix.csv
 data/analytics/correlation_matrix.csv
+# dataset.py: prep de ML do outro projeto (importa imoveis_jp.config); referência local.
+data/analytics/dataset.py
 
 # ── Modelo oficial da SBC (docs/relatorio) — não versionado ──
 # sbc-template.sty e sbc.bst vêm do pacote oficial da SBC
@@ -60,3 +62,9 @@ data/analytics/correlation_matrix.csv
 # mas não são redistribuídos no repositório. Ver docs/relatorio/README.md.
 docs/relatorio/sbc-template.sty
 docs/relatorio/sbc.bst
+
+# ── Apresentação (docs/apresentacao) — só o slides.pdf vai para o repo ──
+# O deck-fonte (slides.html) e o roteiro de falas ficam locais, não versionados.
+docs/apresentacao/slides.html
+docs/apresentacao/roteiro-falas.md
+docs/apresentacao/roteiro-falas.pdf

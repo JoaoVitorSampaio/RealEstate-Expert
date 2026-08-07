@@ -1,10 +1,10 @@
 # Roadmap
 
-> High-level trajectory. The detailed, dependency-ordered plan lives in [`project/`](project/) (milestones, backlog, sprints). This page is the bird's-eye view: v1 demo, then future work.
+> High-level trajectory: the v1 demo, then future work. Day-to-day work is issue-driven on GitHub; the release/branching rules are in [`project/branching-and-releases.md`](project/branching-and-releases.md).
 
-## v1 — the graded demo (in progress)
+## v1 — the graded demo (delivered)
 
-Twelve implementation phases across eight weeks, delivered as milestones M1–M12 (see [`project/milestones.md`](project/milestones.md) and [`project/sprints.md`](project/sprints.md)).
+Twelve implementation phases across eight weeks, delivered as milestones M1–M12 (the GitHub milestones of the same numbers).
 
 ```mermaid
 timeline
@@ -23,8 +23,9 @@ timeline
 
 ## Current status
 
-- **Bootstrap phase complete** (this repository's documentation foundation): requirements, engineering handbook, C4 + patterns + ADRs, GitHub organization, and this planning. No application code yet — that begins at M2.
-- **Next up:** M2 (repository skeleton & tooling) — see the top of [`project/backlog.md`](project/backlog.md).
+- **All twelve implementation phases shipped** (M1–M12): Knowledge Graph, ingestion, ports/adapters, GraphRAG, Document RAG, the LangGraph agent, FastAPI, the Streamlit UI, tests and CI. `make demo` runs the system end-to-end.
+- **Academic delivery complete:** the SBC article ([`docs/relatorio/`](docs/relatorio/)) and the defense deck ([`docs/apresentacao/`](docs/apresentacao/)).
+- **Now:** work is issue-driven — no phase plan is in force. The per-phase scope specs (`prompts/phaseNN.json`) and the bootstrap planning set (backlog, epics, issues, milestones, sprints) were retired once their phases shipped; both remain in the git history.
 
 ## Future work (post-v1, out of scope now)
 
