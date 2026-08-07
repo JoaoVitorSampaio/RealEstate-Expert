@@ -62,3 +62,9 @@ data/analytics/dataset.py
 # mas não são redistribuídos no repositório. Ver docs/relatorio/README.md.
 docs/relatorio/sbc-template.sty
 docs/relatorio/sbc.bst
+
+# ── Apresentação (docs/apresentacao) — só o slides.pdf vai para o repo ──
+# O deck-fonte (slides.html) e o roteiro de falas ficam locais, não versionados.
+docs/apresentacao/slides.html
+docs/apresentacao/roteiro-falas.md
+docs/apresentacao/roteiro-falas.pdf
