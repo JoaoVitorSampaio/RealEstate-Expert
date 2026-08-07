@@ -1,33 +1,32 @@
 # Roteiro de falas — Defesa RealEstate Expert
 
 > Apresentação de 15 minutos, mais 5 de perguntas (07/08/2026). Os quatro
-> integrantes apresentam. Os slides estão em [`slides.html`](slides.html) (abrir no
-> navegador, `F` para tela cheia, `←`/`→` para navegar) e em [`slides.pdf`](slides.pdf).
+> integrantes apresentam. Os slides estão em `slides.html` (abrir no navegador,
+> `F` para tela cheia, `←`/`→` para navegar) e em `slides.pdf`.
 
 ## Divisão por apresentador
 
 | Bloco | Slides | Apresentador | Tempo |
 | --- | --- | --- | --- |
-| Abertura, domínio e motivação | 1 a 3 | **Allan** | ~3 min · 0:00 a 3:00 |
-| A ideia e o pipeline | 4 a 5 | **João Vitor** | ~3 min · 3:00 a 6:00 |
-| Modelagem, arquitetura e fundamentação | 6 a 8 | **Luiz Filipe** | ~4 min · 6:00 a 10:00 |
-| Demonstração, resultados e conclusão | 9 a 12 | **Vinicius** | ~5 min · 10:00 a 15:00 |
+| Abertura, domínio e motivação | 1 a 3 | Apresentador 1 | ~3 min · 0:00 a 3:00 |
+| A ideia e o pipeline | 4 a 5 | Apresentador 2 | ~3 min · 3:00 a 6:00 |
+| Modelagem, arquitetura e fundamentação | 6 a 8 | Apresentador 3 | ~4 min · 6:00 a 10:00 |
+| Demonstração, resultados e conclusão | 9 a 12 | Apresentador 4 | ~5 min · 10:00 a 15:00 |
 
-> A divisão é uma sugestão equilibrada. Troquem os nomes à vontade. A demonstração
-> ao vivo (slide 9) vale muito na nota, então deixem o sistema já rodando (`make demo`)
-> antes de começar, e tenham um vídeo curto de backup.
+> A divisão é uma sugestão equilibrada. Atribuam cada bloco a um integrante à
+> vontade. A demonstração ao vivo (slide 9) vale muito na nota, então deixem o
+> sistema já rodando (`make demo`) antes de começar, e tenham um vídeo curto de backup.
 
 ---
 
-## Allan · Slides 1 a 3 (abertura e o problema)
+## Apresentador 1 · Slides 1 a 3 (abertura e o problema)
 
 ### Slide 1 · Capa
 
-> "Boa tarde. Nós somos o Allan, o João Vitor, o Luiz Filipe e o Vinicius, e vamos
-> apresentar o RealEstate Expert, um sistema especialista para o mercado imobiliário
-> que junta um grafo de conhecimento, GraphRAG e um modelo de linguagem. A ideia que
-> vocês vão ver repetida é uma só: toda resposta é fundamentada no grafo, e o modelo
-> nunca inventa."
+> "Boa tarde. Somos a equipe do RealEstate Expert, e vamos apresentar um sistema
+> especialista para o mercado imobiliário que junta um grafo de conhecimento, GraphRAG
+> e um modelo de linguagem. A ideia que vocês vão ver repetida é uma só: toda resposta
+> é fundamentada no grafo, e o modelo nunca inventa."
 
 ### Slide 2 · Domínio escolhido
 
@@ -47,11 +46,11 @@
 > orçamento e que aceite o Minha Casa Minha Vida' pede raciocínio sobre várias relações
 > encadeadas, não uma busca por palavra-chave. E terceiro, o usuário precisa de
 > confiança e explicação: saber por que aquela recomendação, e não uma caixa-preta.
-> Passo para o João Vitor, que mostra a nossa solução."
+> Passo a palavra para o próximo colega, que mostra a nossa solução."
 
 ---
 
-## João Vitor · Slides 4 a 5 (a ideia e o pipeline)
+## Apresentador 2 · Slides 4 a 5 (a ideia e o pipeline)
 
 ### Slide 4 · Ideia geral
 
@@ -71,11 +70,11 @@
 > o RAG documental, que busca em uma base vetorial trechos de documentos, como as regras
 > do MCMV e a Lei do Inquilinato. Os dois alimentam o construtor de contexto. Um detalhe
 > importante: quando o grafo e um documento se contradizem, o grafo vence. Tudo isso é
-> orquestrado com o LangGraph. Passo para o Luiz Filipe."
+> orquestrado com o LangGraph. Passo para o próximo colega."
 
 ---
 
-## Luiz Filipe · Slides 6 a 8 (por dentro do sistema)
+## Apresentador 3 · Slides 6 a 8 (por dentro do sistema)
 
 ### Slide 6 · Modelagem do conhecimento
 
@@ -107,11 +106,11 @@
 > aplica um LIMIT. Toda resposta cita as evidências, ou seja, as entidades, relações e
 > documentos que usou, e informa um nível de confiança: Alto, Médio ou Baixo. E quando
 > não recupera nenhuma evidência, o sistema assume que não sabe em vez de inventar. É
-> isso que o Vinicius vai mostrar ao vivo."
+> isso que o próximo colega vai mostrar ao vivo."
 
 ---
 
-## Vinicius · Slides 9 a 12 (demonstração e fechamento)
+## Apresentador 4 · Slides 9 a 12 (demonstração e fechamento)
 
 ### Slide 9 · Demonstração ao vivo
 
@@ -125,7 +124,7 @@
 >   trecho das regras do programa."
 > - Fechamento com o caso de fora do escopo, "Imóveis em Campina Grande?": "A gente não
 >   tem esse dado. Reparem que o sistema se recusa a inventar e marca confiança Baixa. É
->   a prova do contrato de fundamentação que o Luiz Filipe descreveu."
+>   a prova do contrato de fundamentação que descrevemos há pouco."
 
 ### Slide 10 · Resultados e limitações
 
